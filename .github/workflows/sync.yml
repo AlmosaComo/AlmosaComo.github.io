@@ -1,0 +1,35 @@
+name: Sync worldbuilding feed
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"     # every 15 minutes — keeps the page live
+  repository_dispatch:
+    types: [almosa-update]      # pushed by category repos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect entries from all Almosa repos
+        env:
+          GH_ALMOSA_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/snapshot.py
+
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name  "almosa-bot"
+          git config user.email "almosa-bot@users.noreply.github.com"
+          git add feed.json feed.xml
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: sync worldbuilding feed ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
