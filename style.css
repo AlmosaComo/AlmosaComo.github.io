@@ -386,7 +386,7 @@ main, .topbar, .foot { position: relative; z-index: 1; }
 
 /* 卡片透出流动背景：黑玻璃 + 银边 */
 .card {
-  background: color-mix(in srgb, var(--bg-surface) 68%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
   backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
   border-color: color-mix(in srgb, var(--line-strong) 80%, transparent);
