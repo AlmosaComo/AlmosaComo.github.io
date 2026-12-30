@@ -369,3 +369,42 @@ pre.code {
   .item { grid-template-columns: 1fr; gap: 0.5rem; }
   .item-side { flex-direction: row; align-items: center; }
 }
+
+/* ── 黑银动态背景（marble-flow.js）──────────────────────── */
+canvas.bg-orb {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+body { position: relative; }
+main, .topbar, .foot { position: relative; z-index: 1; }
+.topbar { z-index: 100; }
+
+/* 卡片透出流动背景：黑玻璃 + 银边 */
+.card {
+  background: color-mix(in srgb, var(--bg-surface) 68%, transparent);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-color: color-mix(in srgb, var(--line-strong) 80%, transparent);
+}
+.hero {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,0.10), transparent 62%),
+    color-mix(in srgb, var(--bg-tint) 62%, transparent);
+}
+.cat-card, .item { background: color-mix(in srgb, var(--bg-tint) 72%, transparent); }
+.topbar { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  canvas.bg-orb { display: none; }
+  :root { --bg: #0a0b0c; }
+  body {
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(200,208,216,0.10), transparent 60%),
+      var(--bg);
+  }
+}
