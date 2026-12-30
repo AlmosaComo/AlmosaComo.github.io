@@ -1,4 +1,4 @@
-/* Almosa · GitHub-driven live worldbuilding feed */
+/* Almosa · 官方门户 · 观察记录实时登记 */
 (function () {
   "use strict";
 
@@ -240,7 +240,7 @@
     }));
     renderChips();
     renderFeed();
-    setStatus("已同步 " + all.length + " 条设定 · " + fmtTime(new Date().toISOString()) +
+    setStatus("已登记 " + all.length + " 条观察记录 · " + fmtTime(new Date().toISOString()) +
               "（来源 " + source + "，每 2 分钟自动刷新）");
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), feed: all })); } catch (e) {}
   }
@@ -305,7 +305,7 @@
     if (!list) return;
     var items = activeCat === "all" ? feed : feed.filter(function (x) { return x.repo === activeCat; });
     if (!items.length) {
-      list.innerHTML = '<p class="muted">这个分类还是空的 —— 它正等着第一个 commit。</p>';
+      list.innerHTML = '<p class="muted">这个分类还是空的 —— 它还没有登记过任何记录。</p>';
       return;
     }
     list.innerHTML = items.map(function (it, idx) {
