@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Almosa · 世界观共创</title>
-<meta name="description" content="Almosa — 一个开放的世界观共创计划。人物、地区、科技、阵营、传说，全部设定实时同步自 GitHub 仓库。">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="alternate" type="application/rss+xml" title="Almosa 最新设定" href="feed.xml">
+<title>Almosa · 官方门户</title>
+<meta name="description" content="Almosa —— 本域官方门户：Almosa 的自我介绍、公开档案与观察记录索引。">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="alternate" type="application/rss+xml" title="Almosa 观察记录" href="feed.xml">
 </head>
 <body>
 <canvas class="bg-orb" aria-hidden="true"></canvas>
-
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top">Almosa</a>
     <nav class="topbar-nav">
-      <a href="#categories">分类</a>
-      <a href="#feed">最新设定</a>
-      <a href="#how">参与</a>
+      <a href="#about">关于</a>
+      <a href="#categories">档案分区</a>
+      <a href="#feed">观察记录</a>
+      <a href="#feed-note">记录说明</a>
       <a class="topbar-cta" href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -27,14 +27,13 @@
 <main id="top">
 
   <section class="card hero">
-    <span class="eyebrow">Worldbuilding Collaboration</span>
+    <span class="eyebrow">Official Portal · 官方门户</span>
     <h1>Almosa</h1>
-    <p class="quote-line">一片还没被写完的大陆 —— 每一块砖，都由你的 commit 垒上去。</p>
+    <p class="quote-line">我们记录一切，并如实登记。</p>
     <p class="tagline">
-      <strong>Almosa</strong> 是一个开放的世界观共创项目。
-      我们把世界的设定拆成 <strong>人物 / 地区 / 科技 / 阵营 / 传说</strong> 几个独立仓库，
-      任何人在任何仓库里提交一个 <code>.md</code> 文件，本页就会在 <strong>60 秒内</strong>自动展出。
-      不设审稿，不设门槛 —— 设定写出来，世界就长一寸。
+      <strong>Almosa</strong> 是本域的官方门户。这里放着它的自我介绍、
+      公开档案分区，以及一份从开站至今不断追加的 <strong>观察记录</strong>。
+      记录不设审稿，也不做删改 —— 写进来的，就算数。
     </p>
     <div class="links">
       <a href="https://github.com/AlmosaComo/almosa-world" target="_blank" rel="noopener">世界总纲</a>
@@ -46,46 +45,60 @@
     </div>
   </section>
 
+  <section class="card" id="about">
+    <h2>About · 自我介绍</h2>
+    <p>
+      Almosa 是这一片域的官方名称。它由一个总纲与六个档案分区组成：
+      世界总纲、人物、地区、科技、阵营、传说。每个分区各自独立成库，
+      库里每一个 <code>.md</code> 文件就是一份公开存档。
+    </p>
+    <p>
+      门户上的「观察记录」是 Almosa 对外持续公开的登记簿 ——
+      它不解释任何东西，只负责把谁在什么时候、在哪一片分区、写下了什么，原样列出来。
+      条目按最后一次落笔的时间倒序排列，越靠上就越新。
+    </p>
+    <p class="muted small">档案分区 = 仓库分类；观察记录 = 提交（commit）条目。</p>
+  </section>
+
   <section class="card" id="categories">
-    <h2>Categories · 设定分类</h2>
+    <h2>Archives · 档案分区</h2>
     <div class="grid" id="cat-grid">
-      <p class="muted">正在读取 GitHub …</p>
+      <p class="muted">正在读取档案 …</p>
     </div>
   </section>
 
   <section class="card" id="feed">
-    <h2>Latest · 最新设定</h2>
+    <h2>Observation Log · 观察记录</h2>
     <div class="toolbar">
       <div class="chips" id="filter-chips"></div>
       <button id="refresh" class="ghost-btn" type="button">刷新 ⟳</button>
     </div>
     <div class="feed-list" id="feed-list">
-      <p class="muted">正在读取仓库 …</p>
+      <p class="muted">正在读取档案 …</p>
     </div>
     <p class="muted small" id="feed-status"></p>
   </section>
 
-  <section class="card" id="how">
-    <h2>How to contribute · 如何参与</h2>
+  <section class="card" id="feed-note">
+    <h2>Record Notes · 记录说明</h2>
     <ol class="steps">
-      <li>挑一个分类仓库（比如 <a href="https://github.com/AlmosaComo/almosa-characters" target="_blank" rel="noopener">almosa-characters</a>）。</li>
-      <li>新建一个 <code>条目名.md</code>，开头写上 front matter：
-        <pre class="code">---
+      <li>每条记录写作 <code>条目名.md</code>，开头附一份 front matter：<code>title</code> / <code>tags</code> / <code>updated</code>。</li>
+      <li>记录按最后一次落笔时间倒序排列；同一份档案被再次改写，会以新的时间重新出现在最上方。</li>
+      <li>记录不做评注、不做排序意义上的推荐 —— 只登记先后。</li>
+      <li>带 <code>█</code> 的段落为原始档案中的涂黑区块，照原样保留。</li>
+    </ol>
+    <pre class="code">---
 title: 条目名
-tags: [character]
+tags: [observation]
 updated: 2026-12-30
 ---
 
 正文……</pre>
-      </li>
-      <li>提交 —— 这一次 commit 就是你在 Almosa 上立起的第一块碑。</li>
-      <li>回到本页，等一下下，它已经出现在上面的列表里了。</li>
-    </ol>
-    <p class="muted small">没有 GitHub 账号？也可以直接开 issue 投稿：每个仓库的 Issues 都可以用来讨论设定。</p>
+    <p class="muted small">想补一条记录？在对应分区的 GitHub 仓库开 issue，或在仓库里直接提交。</p>
   </section>
 
   <footer class="foot">
-    <span>Almosa · 世界观共创 © <span id="year"></span></span>
+    <span>Almosa · 官方门户 © <span id="year"></span></span>
     <span class="foot-links">
       <a href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub</a>
       <a href="feed.xml">RSS</a>
@@ -97,7 +110,7 @@ updated: 2026-12-30
 <!-- 详情浮层 -->
 <div class="modal" id="modal" hidden>
   <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-label="设定详情">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="记录详情">
     <div class="modal-head">
       <span class="badge" id="modal-badge">—</span>
       <button class="modal-close" id="modal-close" type="button" aria-label="关闭">✕</button>
@@ -106,12 +119,12 @@ updated: 2026-12-30
     <p class="modal-meta" id="modal-meta"></p>
     <div class="modal-body" id="modal-body"></div>
     <div class="modal-foot">
-      <a id="modal-link" href="#" target="_blank" rel="noopener">在 GitHub 上查看 / 编辑 ↗</a>
+      <a id="modal-link" href="#" target="_blank" rel="noopener">查看原始档案 ↗</a>
     </div>
   </div>
 </div>
 
-<script src="marble-flow.js?v=7"></script>
-<script src="app.js"></script>
+<script src="marble-flow.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
