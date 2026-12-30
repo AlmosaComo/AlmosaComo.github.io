@@ -1,0 +1,78 @@
+{
+ "updated": "2026-12-30T20:10:38+08:00",
+ "owner": "AlmosaComo",
+ "items": [
+  {
+   "repo": "almosa-world",
+   "name": "世界总纲",
+   "en": "World",
+   "path": "brief.md",
+   "title": "brief",
+   "meta": {},
+   "time": null,
+   "body": "# 世界总纲 · Brief\n\n> 这一页是整个 Almosa 的第一块地基。写下世界的**基本法则**，后面所有人物、地区、科技都要服从它。\n\n## 必须回答的问题\n\n1. **世界的边界在哪里？** (一块大陆 / 星系 / 浮空岛链 / 城邦群)\n2. **最核心的那条法则是什么？** (魔法 / 以太 / 机械 / 信仰 / 数据)\n3. **谁来制定规则、谁来打破规则？**\n4. **现在是第几纪年？上一个时代怎么结束的？**\n\n## 写法\n\n- 每条设定 = 一个 `.md` 文件，文件名即条目标题（中文可用）。\n- 开头用 YAML front matter 标 `title` / `tags` / `updated`。\n\n```markdown\n---\ntitle: 世界总纲\ntags: [world, core]\nupdated: 2026-12-30\n---\n```\n",
+   "excerpt": "世界总纲 · Brief 这一页是整个 Almosa 的第一块地基。写下世界的基本法则，后面所有人物、地区、科技都要服从它。 必须回答的问题 1. 世界的边界在哪里？ (一块大陆 / 星系 / 浮空岛链 / 城邦群) 2. 最核心的那条法则是什么？ (魔法 / 以太 / 机械 / 信仰 / 数据) 3. 谁来制定规则、",
+   "url": "https://github.com/AlmosaComo/almosa-world/blob/main/brief.md"
+  },
+  {
+   "repo": "almosa-characters",
+   "name": "人物",
+   "en": "Characters",
+   "path": "character-card.md",
+   "title": "character-card",
+   "meta": {},
+   "time": null,
+   "body": "# 人物档案卡\n\n```markdown\n---\ntitle: <姓名>\naliases: [别名/称号]\nfaction: <阵营>\nborn: <出生年>\ntags: [character]\nupdated: 2026-12-30\n---\n\n## 一句话\n<这个人的核心矛盾，一句话概括>\n\n## 基础设定\n| 项 | 内容 |\n|---|---|\n| 种族 | |\n| 年龄 | |\n| 所属 | |\n| 能力 | |\n\n## 外观\n## 性格\n## 关系网\n- \n## 命运线\n- [ ] 主线\n- [ ] 支线\n```\n",
+   "excerpt": "人物档案卡",
+   "url": "https://github.com/AlmosaComo/almosa-characters/blob/main/character-card.md"
+  },
+  {
+   "repo": "almosa-regions",
+   "name": "地区",
+   "en": "Regions",
+   "path": "region-card.md",
+   "title": "region-card",
+   "meta": {},
+   "time": null,
+   "body": "# 地区条目模板\n\n```markdown\n---\ntitle: <地区名>\ntype: 大陆 / 城邦 / 遗迹 / 海域\nclimate: \ntags: [region]\nupdated: 2026-12-30\n---\n\n## 地理\n## 气候与地貌\n## 住民与语言\n## 势力范围\n## 重要地标\n## 与其它地区的关系\n```\n",
+   "excerpt": "地区条目模板",
+   "url": "https://github.com/AlmosaComo/almosa-regions/blob/main/region-card.md"
+  },
+  {
+   "repo": "almosa-tech",
+   "name": "科技",
+   "en": "Technology",
+   "path": "tech-card.md",
+   "title": "tech-card",
+   "meta": {},
+   "time": null,
+   "body": "# 科技条目模板\n\n```markdown\n---\ntitle: <装置/学科名>\nera: 第 N 纪\nlevel: 民用 / 军用 / 禁忌\ntags: [tech]\nupdated: 2026-12-30\n---\n\n## 原理\n## 制造与能源\n## 代价与副作用\n## 谁掌握它\n## 在故事里的用处\n```\n",
+   "excerpt": "科技条目模板",
+   "url": "https://github.com/AlmosaComo/almosa-tech/blob/main/tech-card.md"
+  },
+  {
+   "repo": "almosa-factions",
+   "name": "阵营",
+   "en": "Factions",
+   "path": "faction-card.md",
+   "title": "faction-card",
+   "meta": {},
+   "time": null,
+   "body": "# 阵营条目模板\n\n```markdown\n---\ntitle: <阵营名>\nleader: \nfounded: \ntags: [faction]\nupdated: 2026-12-30\n---\n\n## 信条\n## 结构\n## 资源与兵力\n## 与其它阵营的关系\n## 内部矛盾\n```\n",
+   "excerpt": "阵营条目模板",
+   "url": "https://github.com/AlmosaComo/almosa-factions/blob/main/faction-card.md"
+  },
+  {
+   "repo": "almosa-lore",
+   "name": "传说",
+   "en": "Lore",
+   "path": "lore-card.md",
+   "title": "lore-card",
+   "meta": {},
+   "time": null,
+   "body": "# 奇闻条目模板\n\n```markdown\n---\ntitle: <事件/神话名>\nera: \nsource: 口传 / 碑铭 / 残卷\ntags: [lore]\nupdated: 2026-12-30\n---\n\n## 梗概\n## 不同版本的叙述\n## 学界争议\n## 背后的真相（或一直不写）\n```\n",
+   "excerpt": "奇闻条目模板",
+   "url": "https://github.com/AlmosaComo/almosa-lore/blob/main/lore-card.md"
+  }
+ ]
+}
