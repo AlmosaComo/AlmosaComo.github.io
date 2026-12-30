@@ -1,7 +1,30 @@
 {
- "updated": "2026-12-30T13:06:40+00:00",
+ "updated": "2026-12-30T21:08:50+08:00",
  "owner": "AlmosaComo",
  "items": [
+  {
+   "repo": "almosa-tech",
+   "name": "科技",
+   "en": "Technology",
+   "path": "PPQ-万探-Pawn-Promotion-to-a-Queen.md",
+   "title": "♙2♕（Pawn Promotion to a Queen）· 万探 PPQ 系列",
+   "meta": {
+    "title": "♙2♕（Pawn Promotion to a Queen）· 万探 PPQ 系列",
+    "tags": [
+     "tech",
+     "ai",
+     "llm",
+     "cosmotry",
+     "ppq",
+     "商业产品"
+    ],
+    "updated": "2026-12-30"
+   },
+   "time": "2026-12-30T13:08:28Z",
+   "body": "\n# ♙2♕（Pawn Promotion to a Queen）\n\n> 读作 **Pawn Promotion to a Queen**\n\n## 定位\n\nCosmosTry（万探）公司基于开源象棋模型 **Gadus** 开发的 LLM 模型系列。\n\n| 项 | 内容 |\n|---|---|\n| 开发方 | CosmosTry（万探） |\n| 基础 | 开源象棋模型 Gadus |\n| 总参数量 | 700B |\n| 激活参数 | 40B |\n| 架构 | 多线并行推理架构 |\n| 官网 | nddps://ppq.cosmostry.kom |\n\n**介绍**：使用多线并行推理架构，只为最优而生。记住，下象棋只是它最无趣的功能。\n\n## 版本\n\n- PPQ-v5-solar-chat\n- PPQ-v5-solar-agent\n- PPQ-v5-bridge\n- PPQ-v5-code\n- PPQ-i2-lunar-phynx\n- PPQ-i2-lunar-onion\n\n## 定价\n\n订阅制：\n\n- v5 系列模型：300 / 月\n- i2 系列模型：500 / 月\n- 一同订阅：700 / 月\n- 每月 token 额度上限：10 万亿\n\n## 开源模型\n\n- PPQ-v3-chat\n- PPQ-i1-code\n\n## 商业合作\n\n- 与 **Zeta 物流** 共同开发 ZetaOS X\n- 与 **维斯珀拉联邦科学院** 联合研究活性物\n- 为 **新极乐鸟博彩股份有限公司** 设计赔率算法\n\n```\n--------CosmosTry™--------\n```\n",
+   "excerpt": "♙2♕（Pawn Promotion to a Queen） 读作 Pawn Promotion to a Queen 定位 CosmosTry（万探）公司基于开源象棋模型 Gadus 开发的 LLM 模型系列。 项 内容 ------ 开发方 CosmosTry（万探） 基础 开源象棋模型 Gadus 总参数量 70",
+   "url": "https://github.com/AlmosaComo/almosa-tech/blob/main/PPQ-%E4%B8%87%E6%8E%A2-Pawn-Promotion-to-a-Queen.md"
+  },
   {
    "repo": "almosa-factions",
    "name": "阵营",
@@ -24,29 +47,6 @@
    "body": "\n# ζ · Zeta物流责任有限公司\n\n## 一句话\n与维斯珀拉联邦深度合作的物流巨头，某种意义上的国家邮政；秘密级以下的文件全权由 ζ 负责。\n\n## 基本情况\n\n| 项 | 内容 |\n|---|---|\n| 全称 | Zeta物流责任有限公司 |\n| 性质 | 与维斯珀拉联邦深度合作；某种意义上的国家邮政 |\n| 国有化率 | 26.7% |\n| 保密权限 | 秘密级以下文件全权由 ζ 负责（秘密以上由 Zeta Onion 负责，前身为联邦邮政） |\n| 现任 CEO | 叶果洛夫·冬上（Egorow Fuyuue） |\n| 官网 | nddps://zeta.was.kom |\n\n## 产品与服务\n\n- **Zeta 快递**\n- **Zeta 快件**\n- **Zeta FFF**（超快件）\n- **Zeta Onion**（密件）\n- **ZetaOS** —— 基于 Phynx 内核开发的开源物流管理操作系统\n- **Zeta 仓储节点**\n- **Zetaion** —— 自研 B 端购物平台\n\n## 规模 & 资产\n\n仓储节点覆盖维斯珀拉联邦 **86%** 地区；参保员工 22 万人，车辆 8 万辆，飞机 30 架，其他交通工具 1 万辆，外包员工 3 万人。\n\n固定资产 2000 亿，无形资产 250 亿，流动资产 500 亿，**全国第一**。\n\n## 治理结构\n\n| 股东 | 持股 |\n|---|---|\n| 维斯珀拉联邦 | 26.7% |\n| 员工 | 40.9% |\n| 叶果洛夫·冬上 | 2% |\n| 公众 | 30.4% |\n\n## 业务要点\n\n- **Zeta Onion**：密件专送，依法享有相关权益。与联邦军深度合作，优先保障邮件安全性。\n- **ZetaOS**：开源的物流管理系统，基于 phynx 内核，仅能在受认证的设备上运行。\n- **Zetaion**：B2B 端交易平台。\n\n## 时效\n\n| 服务 | 时效 |\n|---|---|\n| Zeta 快递 | 100 小时内 |\n| Zeta 快件 | 67 小时内 |\n| Zeta FFF | 24 小时内（劳基自由 48 小时内） |\n| Zeta Onion | 72 小时内 |\n",
    "excerpt": "ζ · Zeta物流责任有限公司 一句话 与维斯珀拉联邦深度合作的物流巨头，某种意义上的国家邮政；秘密级以下的文件全权由 ζ 负责。 基本情况 项 内容 ------ 全称 Zeta物流责任有限公司 性质 与维斯珀拉联邦深度合作；某种意义上的国家邮政 国有化率 26.7% 保密权限 秘密级以下文件全权由 ζ 负责（秘密",
    "url": "https://github.com/AlmosaComo/almosa-factions/blob/main/Zeta%E7%89%A9%E6%B5%81%E8%B4%A3%E4%BB%BB%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8.md"
-  },
-  {
-   "repo": "almosa-tech",
-   "name": "科技",
-   "en": "Technology",
-   "path": "PPQ-万探-Pawn-Promotion-to-a-Queen.md",
-   "title": "♗2♕（Pawn Promotion to a Queen）· 万探 PPQ 系列",
-   "meta": {
-    "title": "♗2♕（Pawn Promotion to a Queen）· 万探 PPQ 系列",
-    "tags": [
-     "tech",
-     "ai",
-     "llm",
-     "cosmotry",
-     "ppq",
-     "商业产品"
-    ],
-    "updated": "2026-12-30"
-   },
-   "time": "2026-12-30T13:05:00Z",
-   "body": "\n# ♗2♕（Pawn Promotion to a Queen）\n\n> 读作 **Pawn Promotion to a Queen**\n\n## 定位\n\nCosmosTry（万探）公司基于开源象棋模型 **Gadus** 开发的 LLM 模型系列。\n\n| 项 | 内容 |\n|---|---|\n| 开发方 | CosmosTry（万探） |\n| 基础 | 开源象棋模型 Gadus |\n| 总参数量 | 700B |\n| 激活参数 | 40B |\n| 架构 | 多线并行推理架构 |\n| 官网 | nddps://ppq.cosmostry.kom |\n\n**介绍**：使用多线并行推理架构，只为最优而生。记住，下象棋只是它最无趣的功能。\n\n## 版本\n\n- PPQ-v5-solar-chat\n- PPQ-v5-solar-agent\n- PPQ-v5-bridge\n- PPQ-v5-code\n- PPQ-i2-lunar-phynx\n- PPQ-i2-lunar-onion\n\n## 定价\n\n订阅制：\n\n- v5 系列模型：300 / 月\n- i2 系列模型：500 / 月\n- 一同订阅：700 / 月\n- 每月 token 额度上限：10 万亿\n\n## 开源模型\n\n- PPQ-v3-chat\n- PPQ-i1-code\n\n## 商业合作\n\n- 与 **Zeta 物流** 共同开发 ZetaOS X\n- 与 **维斯珀拉联邦科学院** 联合研究活性物\n- 为 **新极乐鸟博彩股份有限公司** 设计赔率算法\n\n```\n--------CosmosTry™--------\n```\n",
-   "excerpt": "♗2♕（Pawn Promotion to a Queen） 读作 Pawn Promotion to a Queen 定位 CosmosTry（万探）公司基于开源象棋模型 Gadus 开发的 LLM 模型系列。 项 内容 ------ 开发方 CosmosTry（万探） 基础 开源象棋模型 Gadus 总参数量 70",
-   "url": "https://github.com/AlmosaComo/almosa-tech/blob/main/PPQ-%E4%B8%87%E6%8E%A2-Pawn-Promotion-to-a-Queen.md"
   },
   {
    "repo": "almosa-tech",
