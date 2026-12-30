@@ -206,42 +206,48 @@ vec4 renderOrb(vec2 coord) {
 }
 
 void main() {
-    // 全屏流体：同一套噪声函数，铺满整个视口，加大对比让流动更清晰
+    // ── 黑银海面：横向涌浪 + 波光，深黑为主 ──
     vec2 res = vec2(uOrb[0].x, uOrb[0].y);
     vec2 uv = gl_FragCoord.xy / res;
-    float t = uOrb[0].w;
-    vec2 q = uv * 2.0 - 1.0;
+    float t = uOrb[0].w * 3.5;
+    float aspect = res.x / max(res.y, 1.0);
+
+    // 以短边归一，然后横向压扁 → 一道道横向涌浪
+    vec2 q = (uv - 0.5) * vec2(aspect, 1.0) * 2.0;
     q.y = -q.y;
+    q.x *= 0.52;
+    q.y *= 1.65;
 
-    // 以屏幕短边为基准的尺度，保证各种屏幕观感一致
-    float s = min(res.x, res.y) / 380.0;
-    vec2 p = (uv - 0.5) * s;
+    // 缓慢漂移（海浪整体在动，不是原地抖动）
+    vec2 drift = vec2(t * 0.020, t * 0.006);
+    vec2 p = q * 1.85 + drift;
+    vec2 warp = curlish(p, t * 0.035) * 13.0;
 
-    // 大尺度域扭曲
-    vec2 dq = p * 1.6 + 0.5;
-    vec2 warp = curlish(dq, t * 0.055) * 11.0;
-    float f = fluidNoise(dq + warp, t * 0.55);
-    float swirl = snoise(vec3((dq + warp) * 0.9 + f * 1.7, t * 0.06)) * 0.5 + 0.5;
+    float f = fluidNoise(p + warp, t * 0.5);
     float n = f * 0.5 + 0.5;
 
-    // 提亮并压暗，让颜色有层次（不是一片淡蓝）
-    float k = smoothstep(0.34, 0.66, n);
-    float k2 = smoothstep(0.55, 0.88, n + swirl * 0.18);
-    float k3 = smoothstep(0.68, 0.96, swirl);
+    // 波峰：横向拉长的亮脊
+    float crest = pow(smoothstep(0.50, 0.84, n), 2.4);
+    // 波光：高频闪点，时聚时散
+    float g = snoise(vec3(p * 3.6, t * 0.9)) * 0.5 + 0.5;
+    float glint = pow(smoothstep(0.66, 0.97, g), 3.0) * smoothstep(0.35, 0.75, n);
 
-    vec3 light = uOrb[3].rgb;
-    vec3 mid   = uOrb[4].rgb;
-    vec3 dark  = uOrb[5].rgb;
+    vec3 light = uOrb[3].rgb;   // 亮银
+    vec3 mid   = uOrb[4].rgb;   // 暗银
+    vec3 dark  = uOrb[5].rgb;   // 近黑
 
-    vec3 col = mix(light, mid, k);
-    col = mix(col, dark, k2 * 0.92);
-    // 深色流纹（比原色再压一档，制造“丝状”边缘）
-    vec3 deep = dark * 0.58;
-    col = mix(col, deep, k3 * 0.50);
-    // 高光带
-    col += (vec3(1.0) - col) * smoothstep(0.80, 1.0, n * 1.05) * 0.35;
+    vec3 col = mix(dark, mid, smoothstep(0.15, 0.55, n));
+    col = mix(col, light, crest * 0.55);
+    col += light * glint * 0.30;
 
-    gl_FragColor = vec4(col, 1.0);
+    // 海面之下：下方越黑
+    float depth = smoothstep(-0.20, 1.10, q.y * 0.5 + 0.0);
+    col *= mix(1.06, 0.18, depth);
+    // 左右边缘压暗，让中间一条光带更像海平线
+    col *= mix(1.0, 0.50, smoothstep(0.30, 1.20, abs(q.x)));
+
+    col = 1.0 - exp(-col * 1.55);
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;;
 
   var VS_SRC = 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
@@ -297,9 +303,9 @@ void main() {
     var uOrb = gl.getUniformLocation(prog, 'uOrb');
 
     // ── 默认配色：贝壳白蓝（可被 setPalette 覆盖）─
-    var LIGHT = [0.82, 0.86, 0.90];
-    var MID = [0.42, 0.46, 0.51];
-    var DARK = [0.05, 0.06, 0.07];
+    var LIGHT = [0.60, 0.66, 0.73];
+    var MID = [0.15, 0.18, 0.22];
+    var DARK = [0.012, 0.015, 0.020];
     var theme = 0; // 0 = 深色主题（黑银）
 
     // 让外部能改色：写入本地变量，下一帧生效
