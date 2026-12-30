@@ -297,9 +297,9 @@ void main() {
     var uOrb = gl.getUniformLocation(prog, 'uOrb');
 
     // ── 默认配色：贝壳白蓝（可被 setPalette 覆盖）─
-    var LIGHT = [0.74, 0.79, 0.85];
-    var MID = [0.26, 0.29, 0.33];
-    var DARK = [0.018, 0.022, 0.028];
+    var LIGHT = [0.46, 0.51, 0.57];
+    var MID = [0.11, 0.13, 0.16];
+    var DARK = [0.010, 0.012, 0.016];
     var theme = 0; // 0 = 深色主题（黑银）
 
     // 让外部能改色：写入本地变量，下一帧生效
