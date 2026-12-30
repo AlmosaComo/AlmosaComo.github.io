@@ -3,53 +3,53 @@
 <title>Almosa · 最新设定</title>
 <link>https://almosacomo.github.io/</link>
 <description>Almosa 世界观共创 —— 每有一条设定提交，这里就多一条。</description>
-<lastBuildDate>2026-12-30T20:10:38+08:00</lastBuildDate>
+<lastBuildDate>2026-12-30T20:13:51+08:00</lastBuildDate>
 <item>
-<title>brief</title>
-<link>https://almosacomo.github.io/?doc=brief.md&amp;repo=almosa-world</link>
-<guid isPermaLink="false">almosa-world/brief.md</guid>
-<category>世界总纲</category>
-<description>世界总纲 · Brief 这一页是整个 Almosa 的第一块地基。写下世界的基本法则，后面所有人物、地区、科技都要服从它。 必须回答的问题 1. 世界的边界在哪里？ (一块大陆 / 星系 / 浮空岛链 / 城邦群) 2. 最核心的那条法则是什么？ (魔法 / 以太 / 机械 / 信仰 / 数据) 3. 谁来制定规则、</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
-</item>
-<item>
-<title>character-card</title>
-<link>https://almosacomo.github.io/?doc=character-card.md&amp;repo=almosa-characters</link>
-<guid isPermaLink="false">almosa-characters/character-card.md</guid>
-<category>人物</category>
-<description>人物档案卡</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
-</item>
-<item>
-<title>region-card</title>
-<link>https://almosacomo.github.io/?doc=region-card.md&amp;repo=almosa-regions</link>
-<guid isPermaLink="false">almosa-regions/region-card.md</guid>
-<category>地区</category>
-<description>地区条目模板</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
-</item>
-<item>
-<title>tech-card</title>
-<link>https://almosacomo.github.io/?doc=tech-card.md&amp;repo=almosa-tech</link>
-<guid isPermaLink="false">almosa-tech/tech-card.md</guid>
-<category>科技</category>
-<description>科技条目模板</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
-</item>
-<item>
-<title>faction-card</title>
-<link>https://almosacomo.github.io/?doc=faction-card.md&amp;repo=almosa-factions</link>
-<guid isPermaLink="false">almosa-factions/faction-card.md</guid>
-<category>阵营</category>
-<description>阵营条目模板</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
-</item>
-<item>
-<title>lore-card</title>
+<title>第一条传说 · 待命名</title>
 <link>https://almosacomo.github.io/?doc=lore-card.md&amp;repo=almosa-lore</link>
 <guid isPermaLink="false">almosa-lore/lore-card.md</guid>
 <category>传说</category>
-<description>奇闻条目模板</description>
-<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+<description>&lt;事件 / 神话名 纪元：&lt;填写 来源：口传 / 碑铭 / 残卷 梗概 不同版本的叙述 学界争议 背后的真相（或一直不写）</description>
+<pubDate>2026-12-30T12:13:34Z</pubDate>
+</item>
+<item>
+<title>第一个阵营 · 待命名</title>
+<link>https://almosacomo.github.io/?doc=faction-card.md&amp;repo=almosa-factions</link>
+<guid isPermaLink="false">almosa-factions/faction-card.md</guid>
+<category>阵营</category>
+<description>&lt;阵营名 领袖：&lt;填写 成立：&lt;填写 信条 结构 资源与兵力 与其它阵营的关系 内部矛盾</description>
+<pubDate>2026-12-30T12:13:32Z</pubDate>
+</item>
+<item>
+<title>第一件科技 · 待命名</title>
+<link>https://almosacomo.github.io/?doc=tech-card.md&amp;repo=almosa-tech</link>
+<guid isPermaLink="false">almosa-tech/tech-card.md</guid>
+<category>科技</category>
+<description>&lt;装置 / 学科名 纪元：第 N 纪 等级：民用 / 军用 / 禁忌 原理 制造与能源 代价与副作用 谁掌握它 在故事里的用处</description>
+<pubDate>2026-12-30T12:13:30Z</pubDate>
+</item>
+<item>
+<title>第一个地区 · 待命名</title>
+<link>https://almosacomo.github.io/?doc=region-card.md&amp;repo=almosa-regions</link>
+<guid isPermaLink="false">almosa-regions/region-card.md</guid>
+<category>地区</category>
+<description>&lt;地区名 类型：大陆 / 城邦 / 遗迹 / 海域 气候：&lt;填写 地理 气候与地貌 住民与语言 势力范围 重要地标 与其它地区的关系</description>
+<pubDate>2026-12-30T12:13:28Z</pubDate>
+</item>
+<item>
+<title>第一条人物 · 待命名</title>
+<link>https://almosacomo.github.io/?doc=character-card.md&amp;repo=almosa-characters</link>
+<guid isPermaLink="false">almosa-characters/character-card.md</guid>
+<category>人物</category>
+<description>&lt;姓名 一句话 &lt;这个人的核心矛盾，一句话概括。 基础设定 项 内容 ------ 种族 年龄 所属 能力 外观 性格 关系网 命运线 [ ] 主线 [ ] 支线 复制这一页的结构，改个名字就是一个新角色。也可以完全不管它，自己写。</description>
+<pubDate>2026-12-30T12:13:25Z</pubDate>
+</item>
+<item>
+<title>世界总纲 · 第一条</title>
+<link>https://almosacomo.github.io/?doc=brief.md&amp;repo=almosa-world</link>
+<guid isPermaLink="false">almosa-world/brief.md</guid>
+<category>世界总纲</category>
+<description>世界总纲 这是 Almosa 的第一块地基。所有人物、地区、科技都要服从这里写下的法则。 目前已知 世界边界：&lt;待填写 核心法则：&lt;待填写 当前纪年：&lt;待填写 上一个时代如何结束：&lt;待填写 谁来填 任何人。改这一页，或者新建一个 .md 写更细的分支。</description>
+<pubDate>2026-12-30T12:13:22Z</pubDate>
 </item>
 </channel></rss>
