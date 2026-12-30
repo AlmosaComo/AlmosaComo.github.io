@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Almosa · 最新设定</title>
+<link>https://almosacomo.github.io/</link>
+<description>Almosa 世界观共创 —— 每有一条设定提交，这里就多一条。</description>
+<lastBuildDate>2026-12-30T20:10:38+08:00</lastBuildDate>
+<item>
+<title>brief</title>
+<link>https://almosacomo.github.io/?doc=brief.md&amp;repo=almosa-world</link>
+<guid isPermaLink="false">almosa-world/brief.md</guid>
+<category>世界总纲</category>
+<description>世界总纲 · Brief 这一页是整个 Almosa 的第一块地基。写下世界的基本法则，后面所有人物、地区、科技都要服从它。 必须回答的问题 1. 世界的边界在哪里？ (一块大陆 / 星系 / 浮空岛链 / 城邦群) 2. 最核心的那条法则是什么？ (魔法 / 以太 / 机械 / 信仰 / 数据) 3. 谁来制定规则、</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+<item>
+<title>character-card</title>
+<link>https://almosacomo.github.io/?doc=character-card.md&amp;repo=almosa-characters</link>
+<guid isPermaLink="false">almosa-characters/character-card.md</guid>
+<category>人物</category>
+<description>人物档案卡</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+<item>
+<title>region-card</title>
+<link>https://almosacomo.github.io/?doc=region-card.md&amp;repo=almosa-regions</link>
+<guid isPermaLink="false">almosa-regions/region-card.md</guid>
+<category>地区</category>
+<description>地区条目模板</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+<item>
+<title>tech-card</title>
+<link>https://almosacomo.github.io/?doc=tech-card.md&amp;repo=almosa-tech</link>
+<guid isPermaLink="false">almosa-tech/tech-card.md</guid>
+<category>科技</category>
+<description>科技条目模板</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+<item>
+<title>faction-card</title>
+<link>https://almosacomo.github.io/?doc=faction-card.md&amp;repo=almosa-factions</link>
+<guid isPermaLink="false">almosa-factions/faction-card.md</guid>
+<category>阵营</category>
+<description>阵营条目模板</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+<item>
+<title>lore-card</title>
+<link>https://almosacomo.github.io/?doc=lore-card.md&amp;repo=almosa-lore</link>
+<guid isPermaLink="false">almosa-lore/lore-card.md</guid>
+<category>传说</category>
+<description>奇闻条目模板</description>
+<pubDate>2026-12-30T20:10:38+08:00</pubDate>
+</item>
+</channel></rss>
