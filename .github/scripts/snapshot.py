@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """CI 版快照生成：用仓库自带的 GITHUB_TOKEN 抓取 Almosa 六个设定仓，写出 feed.json / feed.xml。
-只依赖标准库 + curl（Actions 的 ubuntu runner 都有）。"""
+
+只依赖标准库 + curl（Actions 的 ubuntu runner 都有）。
+注意：contents API 单文件响应不带 commit 块，所以时间戳单独查 commits API。
+"""
 import base64, datetime, json, os, re, subprocess, sys, urllib.parse
 
 TOKEN = os.environ.get("GH_ALMOSA_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -35,8 +38,10 @@ def parse_doc(text):
         parts = t.split("\n---\n", 1)
         if len(parts) == 2:
             head, t = parts[0][3:], parts[1]
+            head = head[head.find("{")+1:head.rfind("}")] if "{" in head else head
             for line in head.split("\n"):
-                if ":" in line:
+                line = line.strip()
+                if ":" in line and not line.startswith("#"):
                     k, v = line.split(":", 1)
                     v = v.strip().strip('"\'')
                     if k.strip() == "tags" and v.startswith("["):
@@ -70,11 +75,17 @@ def main():
                 continue
             text = base64.b64decode(d["content"]).decode("utf-8", "replace")
             meta, body = parse_doc(text)
+
+            ts = None
+            cm = gh(f"/repos/{OWNER}/{repo}/commits?path={urllib.parse.quote(f['name'])}&per_page=1")
+            if isinstance(cm, list) and cm:
+                ts = (cm[0].get("commit", {}).get("author") or {}).get("date")
+
             items.append({
                 "repo": repo, "name": name, "en": en, "path": f["name"],
                 "title": meta.get("title", f["name"][:-3]),
                 "meta": meta,
-                "time": (d.get("commit", {}).get("commit", {}).get("author", {}) or {}).get("date"),
+                "time": ts,
                 "body": body,
                 "excerpt": excerpt(body) or "（暂无摘要）",
                 "url": f"https://github.com/{OWNER}/{repo}/blob/main/{urllib.parse.quote(f['name'])}",
