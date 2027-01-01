@@ -269,27 +269,30 @@ void main() {
         // 从地平线往下压一点光，增加「旧壁纸」的塑料感
         col = mix(col, col * vec3(1.05, 1.02, 0.92), hz * 0.35);
     } else {
-        // ══ 夜间霓虹：黑底为主，熔岩脉里泛「品红 → 绿 → 红」═
-        // 直接用已有的熔岩大理石场做脉：n/swirl 决定黑里那几条亮脉
-        float pulse = uOrb[1].z;   // 0..1，慢呼吸
-        float vein  = smoothstep(0.56, 0.82, n * 0.75 + swirl * 0.30);
-        float core  = smoothstep(0.80, 0.96, n * 0.75 + swirl * 0.42);
-        // 色相沿流纹游走：同一条脉上从品红滑到绿再到红
-        float hue = fract(swirl * 1.15 - t * 0.085 + n * 0.15);
-        vec3 cMag = vec3(1.00, 0.14, 0.78);
-        vec3 cGrn = vec3(0.18, 1.00, 0.42);
-        vec3 cRed = vec3(1.00, 0.14, 0.10);
+        // ══ 夜间霓虹：黑底 + 细脉（等值线），色相沿脉流动 ══
+        vec3 night = vec3(0.006, 0.005, 0.016) * (0.75 + 0.5 * n);
+
+        // 熔岩场值 → 用「等值线」把它压成细长脉纹（更像大理石纹路，而非色块）
+        float field = n * 0.78 + swirl * 0.22
+                    + 0.10 * snoise(vec3(uv * 2.4, t * 0.08));
+        float band  = abs(fract(field * 3.2) - 0.5) * 2.0;   // 0 = 脉心
+        float vein  = 1.0 - smoothstep(0.05, 0.42, band);      // 越靠脉心越亮（band 小=脉心）
+        float core  = 1.0 - smoothstep(0.0, 0.20, band);       // 细芯
+
+        // 色相：沿 field 推进 + 缓慢整体流动 → 品红 → 绿 → 红 循环
+        float hue = fract(snoise(vec3(uv * 1.1, 0.0)) * 0.75 + 0.5 - t * 0.055);
+        vec3 cMag = vec3(1.00, 0.13, 0.74);
+        vec3 cGrn = vec3(0.16, 1.00, 0.40);
+        vec3 cRed = vec3(1.00, 0.13, 0.10);
         vec3 neon;
-        if (hue < 0.33)      neon = mix(cMag, cGrn, smoothstep(0.0, 0.33, hue));
-        else if (hue < 0.66) neon = mix(cGrn, cRed, smoothstep(0.33, 0.66, hue));
-        else                 neon = mix(cRed, cMag, smoothstep(0.66, 1.0, hue));
-        // 黑（底）：深到几乎纯黑，只留一点流动的暗紫
-        vec3 night = vec3(0.012, 0.010, 0.028) * (0.7 + 0.6 * n);
-        col = mix(night, neon * 0.92, vein);
-        col += vec3(1.0) * core * 0.30;       // 芯线过曝提白
-        col *= 0.88 + 0.16 * pulse;           // 呼吸明灭
-        // 大面积保持黑：把不是脉的地方压下去
-        col *= mix(0.62, 1.0, vein);
+        if (hue < 0.34)      neon = mix(cMag, cGrn, smoothstep(0.0, 0.34, hue));
+        else if (hue < 0.67) neon = mix(cGrn, cRed, smoothstep(0.34, 0.67, hue));
+        else                 neon = mix(cRed, cMag, smoothstep(0.67, 1.0, hue));
+
+        // 黑占大部分：只有脉被点亮，脉外几乎什么都不剩
+        col = night + neon * vein * 0.85 + neon * core * 0.30;
+        col *= 0.30 + 0.70 * vein;
+        col *= 0.90 + 0.12 * uOrb[1].z;   // 呼吸明灭
     }
 
     // ── 菲涅尔透镜：按屏幕径向距离做折射 + 边缘色散 ──
