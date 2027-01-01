@@ -648,3 +648,160 @@ html[data-theme="night"] .item:nth-child(3n) { animation: neon-breathe 8s ease-i
   .card { padding: 1.4rem 1.2rem; border-radius: 14px !important; }
   .hero { padding: 2.2rem 1.4rem 1.8rem; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   白天 = 千禧年 / Y2K 旧核：钴蓝天 + 荧光草地 + 玻璃高光
+   参考 2000s 壁纸：纯蓝天空、白积云、草绿、星芒、透明玻璃质感
+   ══════════════════════════════════════════════════════════ */
+html[data-theme="day"] {
+  --fg: #0b2f5c;
+  --fg-dim: rgba(11,47,92,0.72);
+  --accent: #0a63d8;
+  --accent-hover: #003ea8;
+  --silver: linear-gradient(180deg, #ffffff 0%, #bfdcff 60%, #2a86ff 100%);
+}
+html[data-theme="day"] body { color: #0b2f5c; }
+
+html[data-theme="day"] .card,
+html[data-theme="day"] .cat-card,
+html[data-theme="day"] .item,
+html[data-theme="day"] .modal-card,
+html[data-theme="day"] .topbar {
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,0.66) 0%,
+      rgba(190,228,255,0.42) 46%,
+      rgba(255,255,255,0.52) 47%,
+      rgba(122,196,255,0.36) 100%) !important;
+  border: 1px solid rgba(255,255,255,0.92) !important;
+  backdrop-filter: blur(12px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(190%) !important;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.95) inset,
+    0 -2px 0 rgba(10,90,180,0.16) inset,
+    0 10px 26px rgba(6,80,160,0.28),
+    0 2px 5px rgba(6,60,120,0.22) !important;
+}
+/* 玻璃高光斜纹 + 顶部反光条 */
+html[data-theme="day"] .card::after {
+  background:
+    linear-gradient(100deg,
+      rgba(255,255,255,0.62) 0%,
+      rgba(255,255,255,0.12) 22%,
+      rgba(255,255,255,0.0) 46%,
+      rgba(255,255,255,0.22) 62%,
+      rgba(255,255,255,0) 78%) !important;
+}
+html[data-theme="day"] .card::before {
+  content: "";
+  position: absolute; left: 8%; right: 8%; top: 0; height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent);
+  pointer-events: none;
+}
+
+html[data-theme="day"] h1 {
+  background: linear-gradient(180deg, #ffffff 0%, #9bd0ff 44%, #0a63d8 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 3px rgba(0,60,140,0.45));
+}
+html[data-theme="day"] h2 { color: rgba(9,56,120,0.68); }
+html[data-theme="day"] h3 { color: #0a2a52; }
+html[data-theme="day"] .tagline { color: rgba(10,50,105,0.82); }
+html[data-theme="day"] .tagline strong { color: #053878; }
+html[data-theme="day"] .quote-line { border-left-color: #17a84a; color: rgba(10,50,105,0.8); }
+html[data-theme="day"] .brand {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,50,120,0.55), 0 0 12px rgba(140,215,255,0.85);
+}
+html[data-theme="day"] .eyebrow { color: rgba(9,56,120,0.66); }
+
+html[data-theme="day"] a { color: #0a63d8; }
+html[data-theme="day"] a:hover { color: #0d8f3f; border-bottom-color: #0d8f3f; }
+html[data-theme="day"] code {
+  background: rgba(255,255,255,0.72);
+  border-color: rgba(120,190,255,0.75);
+  color: #06407f;
+}
+html[data-theme="day"] pre.code,
+html[data-theme="day"] .modal-body pre {
+  background: linear-gradient(180deg, #eaf6ff 0%, #cfe8ff 100%);
+  color: #05386f;
+  border-color: rgba(255,255,255,0.9);
+  box-shadow: 0 1px 0 #fff inset;
+}
+
+html[data-theme="day"] .topbar-nav a,
+html[data-theme="day"] .links a,
+html[data-theme="day"] .ghost-btn,
+html[data-theme="day"] .chip {
+  background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(186,224,255,0.62) 100%) !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+  color: #063a7a !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+  box-shadow: 0 1px 0 #fff inset, 0 2px 6px rgba(6,80,160,0.22) !important;
+}
+html[data-theme="day"] .topbar-nav a:hover,
+html[data-theme="day"] .links a:hover,
+html[data-theme="day"] .ghost-btn:hover,
+html[data-theme="day"] .chip:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d3ecff 100%) !important;
+  border-color: #ffffff !important;
+  color: #003070 !important;
+}
+html[data-theme="day"] .topbar-cta,
+html[data-theme="day"] .chip.active {
+  background: linear-gradient(180deg, #ffffff 0%, #8fd0ff 45%, #1878e8 46%, #4ba6f5 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(0,40,100,0.6) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 1px 0 #fff inset, 0 3px 10px rgba(6,80,160,0.4) !important;
+}
+
+html[data-theme="day"] .count-pill,
+html[data-theme="day"] .badge {
+  background: rgba(255,255,255,0.78);
+  border-color: rgba(120,190,255,0.8);
+  color: #06386f;
+  box-shadow: 0 1px 0 #fff inset;
+}
+html[data-theme="day"] .item-excerpt,
+html[data-theme="day"] .cat-desc,
+html[data-theme="day"] .muted,
+html[data-theme="day"] .small { color: rgba(10,50,105,0.72); }
+html[data-theme="day"] .item-title,
+html[data-theme="day"] .cat-name { color: #052f66; }
+html[data-theme="day"] .item-time { color: rgba(9,56,120,0.6); }
+html[data-theme="day"] .steps { color: rgba(10,50,105,0.78); }
+html[data-theme="day"] .foot { color: rgba(10,50,105,0.7); }
+
+html[data-theme="day"] .cat-card { border-radius: 14px !important; }
+html[data-theme="day"] .cat-card:hover,
+html[data-theme="day"] .item:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 0 #fff inset,
+    0 16px 34px rgba(6,80,160,0.34),
+    0 0 0 2px rgba(255,255,255,0.9) !important;
+}
+html[data-theme="day"] .modal-backdrop { background: rgba(6,60,130,0.42); }
+html[data-theme="day"] .modal-title { color: #05386f; }
+html[data-theme="day"] .modal-body { color: #0b2f5c; }
+html[data-theme="day"] .modal-body h1 { color: #05386f !important; -webkit-text-fill-color: currentColor !important; background: none !important; filter: none; }
+html[data-theme="day"] .modal-body h2 { color: rgba(9,56,120,0.68); }
+html[data-theme="day"] .modal-body th { background: rgba(186,224,255,0.66); color: #05386f; }
+html[data-theme="day"] .modal-body td,
+html[data-theme="day"] .modal-body th { border-color: rgba(120,190,255,0.6); }
+html[data-theme="day"] .modal-body blockquote { border-left-color: #17a84a; color: rgba(10,50,105,0.8); }
+html[data-theme="day"] .modal-foot { border-top-color: rgba(120,190,255,0.6); }
+html[data-theme="day"] .modal-close { border-color: rgba(255,255,255,0.9); color: #05386f; background: rgba(255,255,255,0.6); }
+
+/* 星芒：卡片四角点缀（用 ::marker 不行，改用 background 星点） */
+html[data-theme="day"] .hero {
+  background:
+    radial-gradient(circle at 84% 14%, rgba(255,255,255,0.95) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 92% 26%, rgba(255,255,255,0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 30%, rgba(255,255,255,0.7) 0 1px, transparent 2px),
+    linear-gradient(180deg, rgba(255,255,255,0.66) 0%, rgba(190,228,255,0.42) 46%, rgba(255,255,255,0.52) 47%, rgba(122,196,255,0.36) 100%) !important;
+}
