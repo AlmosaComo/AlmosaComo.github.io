@@ -206,26 +206,21 @@ vec4 renderOrb(vec2 coord) {
 }
 
 void main() {
-    // 全屏流体：同一套噪声函数，铺满整个视口，加大对比让流动更清晰
     vec2 res = vec2(uOrb[0].x, uOrb[0].y);
     vec2 uv = gl_FragCoord.xy / res;
     float t = uOrb[0].w;
-    vec2 q = uv * 2.0 - 1.0;
-    q.y = -q.y;
+    float themeY = uOrb[2].y;   // 1 = day(千禧), 0 = night(霓虹)
 
-    // 以屏幕短边为基准的尺度，保证各种屏幕观感一致
+    // ── 流体域扭曲（大理石熔岩）──
     float s = min(res.x, res.y) / 380.0;
     vec2 p = (uv - 0.5) * s;
-
-    // 大尺度域扭曲
     vec2 dq = p * 1.6 + 0.5;
     vec2 warp = curlish(dq, t * 0.055) * 11.0;
     float f = fluidNoise(dq + warp, t * 0.55);
     float swirl = snoise(vec3((dq + warp) * 0.9 + f * 1.7, t * 0.06)) * 0.5 + 0.5;
     float n = f * 0.5 + 0.5;
 
-    // 提亮并压暗，让颜色有层次（不是一片淡蓝）
-    float k = smoothstep(0.34, 0.66, n);
+    float k  = smoothstep(0.34, 0.66, n);
     float k2 = smoothstep(0.40, 0.80, n + swirl * 0.18);
     float k3 = smoothstep(0.68, 0.96, swirl);
 
@@ -233,13 +228,62 @@ void main() {
     vec3 mid   = uOrb[4].rgb;
     vec3 dark  = uOrb[5].rgb;
 
+    // ── 千禧旧核：上半钴蓝天（带云），下半荧光草地 ──
+    // 地平线位置（0=顶 1=底），带一点流动起伏
+    float up = 1.0 - uv.y;   // gl_FragCoord.y=0 在页面底部，1-uv.y 才是「从顶往下的高度」
+    float horizon = 0.58 + 0.035 * snoise(vec3(uv.x * 2.2, t * 0.05, 0.0));
+    float hz = smoothstep(horizon - 0.08, horizon + 0.14, up);
+
+    // 天空：顶深钴蓝 → 地平线浅青，云由噪声拉出来
+    vec3 skyTop = vec3(0.02, 0.30, 0.92);
+    vec3 skyLow = vec3(0.70, 0.90, 1.00);
+    vec3 sky = mix(skyTop, skyLow, pow(clamp(up / max(horizon, 0.001), 0.0, 1.0), 1.55));
+    // 云：把噪声扳成厚实的白色团块
+    float cloudN = fluidNoise(uv * vec2(1.6, 2.4) + vec2(t * 0.01, 0.0), t * 0.35);
+    float cloud = smoothstep(0.18, 0.55, cloudN * 0.9 + 0.25 * uOrb[4].x);
+    sky = mix(sky, vec3(1.0), cloud * (1.0 - hz) * 0.85);
+    // 草地：地平线亮黄绿 → 底部深绿
+    vec3 grassTop = vec3(0.66, 0.95, 0.30);
+    vec3 grassLow = vec3(0.10, 0.48, 0.03);
+    vec3 grass = mix(grassTop, grassLow, clamp((up - horizon) / max(1.0 - horizon, 0.001), 0.0, 1.0));
+    // 草地里也有熔岩流纹，只是换成绿调
+    grass = mix(grass, grass * (0.55 + 0.9 * n), 0.55);
+    vec3 mill = mix(sky, grass, hz);
+
+    // ── 熔岩大理石调色（夜间完整，白天只当折射纹理）──
     vec3 col = mix(light, mid, k);
     col = mix(col, dark, k2 * 0.96);
-    // 深色流纹（比原色再压一档，制造“丝状”边缘）
-    vec3 deep = dark * 0.42;
-    col = mix(col, deep, k3 * 0.62);
-    // 高光带
+    col = mix(col, dark * 0.42, k3 * 0.62);
     col += (vec3(1.0) - col) * smoothstep(0.86, 1.0, n * 1.05) * 0.22;
+
+    if (themeY > 0.5) {
+        // 白天：千禧底色 75% + 熔岩流纹折射 25%
+        col = mix(mill, col, 0.30);
+        // 从地平线往下压一点光，增加「旧壁纸」的塑料感
+        col = mix(col, col * vec3(1.05, 1.02, 0.92), hz * 0.35);
+    }
+
+    // ── 菲涅尔透镜：按屏幕径向距离做折射 + 边缘色散 ──
+    // 正中心弱、越往四角越强，模拟厚玻璃球/曲面透镜
+    float rad = length((uv - 0.5) * vec2(res.x / res.y, 1.0));
+    float kf = 0.22 + 0.30 * themeY;   // 白天更明显
+    // 边缘位移：把采样偏移一小段，产生「光被弯折」的感觉
+    vec2 lensUV = uv + (uv - 0.5) * (rad * rad) * (0.10 + 0.16 * themeY);
+    // 用流体噪声把折射变得像大理石纹路一样不规则
+    float refr = fluidNoise(lensUV * 1.3 + 3.7, t * 0.4) * 0.06 * themeY;
+    lensUV += vec2(refr, -refr * 0.7);
+    // 色散：R/G/B 各自偏移一点
+    float ca = rad * rad * (0.012 + 0.02 * themeY);
+    col.r = mix(col.r, col.r * (1.0 + ca * 1.4), 0.6);
+    col.b = mix(col.b, col.b * (1.0 - ca * 0.9), 0.6);
+    // 透镜高光：左上高光斑 + 边缘亮环
+    vec2 hp = (uv - vec2(0.24, 0.86));
+    col += vec3(1.0) * exp(-dot(hp, hp) * 90.0) * (0.10 + 0.10 * themeY);
+    // 菲涅尔边缘：按 rad 做 (1-cos)^3 式的边缘增亮
+    float fres = pow(clamp(rad / 1.05, 0.0, 1.0), 3.0);
+    col = mix(col, col + mix(vec3(0.55, 0.75, 1.0), vec3(0.85, 1.0, 0.7), themeY) * 0.55, fres * (0.35 + 0.35 * themeY));
+    // 中心轻微压暗，强化透镜立体感
+    col *= 1.0 - 0.10 * (1.0 - smoothstep(0.0, 0.35, rad)) * themeY;
 
     gl_FragColor = vec4(col, 1.0);
 }`;;
@@ -265,27 +309,34 @@ void main() {
     return c;
   }
 
+  var tries = 0;
   function start() {
     var canvas = makeCanvas();
     var gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' })
-          || canvas.getContext('experimental-webgl', { alpha: true });
-    if (!gl) { canvas.style.display = 'none'; return; }
+          || canvas.getContext('experimental-webgl', { alpha: true })
+          || canvas.getContext('webgl');
+    if (!gl) {
+      // 有的 WebView 首次 getContext 会失败，等一帧再试，别急着隐藏画布
+      if (++tries < 20) { setTimeout(start, 120); return; }
+      window.__fail='nogl'; return;
+    }
 
     function sh(type, src) {
       var s = gl.createShader(type);
       gl.shaderSource(s, src);
       gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.warn('orb shader:', gl.getShaderInfoLog(s));
+        console.error('orb shader:', gl.getShaderInfoLog(s));
+        window.__shaderErr = gl.getShaderInfoLog(s);
         return null;
       }
       return s;
     }
     var vs = sh(gl.VERTEX_SHADER, VS_SRC), fs = sh(gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) { canvas.style.display = 'none'; return; }
+    if (!vs || !fs) { window.__fail='shader'; return; }
     var prog = gl.createProgram();
     gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.style.display = 'none'; return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { window.__fail='link'; return; }
 
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -295,6 +346,7 @@ void main() {
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
     gl.useProgram(prog);
     var uOrb = gl.getUniformLocation(prog, 'uOrb');
+    if (!uOrb) { window.__fail = 'no-uOrb'; return; }
 
     // ── 默认配色：贝壳白蓝（可被 setPalette 覆盖）─
     var LIGHT = [0.46, 0.51, 0.57];
@@ -321,6 +373,8 @@ void main() {
     }
 
     function frame(now) {
+      if (!gl || gl.isContextLost() || !uOrb) { raf = requestAnimationFrame(frame); return; }
+      if (canvas.style.display !== 'block') canvas.style.display = 'block';
       resize();
       var t = (now - t0) / 1000;
       gl.clearColor(0, 0, 0, 0);
@@ -331,7 +385,7 @@ void main() {
       var u = new Float32Array(24);
       u[0] = W; u[1] = H; u[2] = t; u[3] = t;
       u[4] = 0; u[5] = 0; u[6] = 0; u[7] = 0;
-      u[8] = 0.0; u[9] = theme; u[10] = Math.max(W, H); u[11] = 0;
+      u[8] = 0.0; u[9] = theme; u[10] = Math.min(W, H); u[11] = 0;
       u[12] = LIGHT[0]; u[13] = LIGHT[1]; u[14] = LIGHT[2];
       u[16] = MID[0]; u[17] = MID[1]; u[18] = MID[2];
       u[20] = DARK[0]; u[21] = DARK[1]; u[22] = DARK[2];
