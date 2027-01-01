@@ -80,6 +80,13 @@ float fluidNoise(vec2 uv, float t) {
     return fluidFbm(vec3((uv + warp1 + warp2) * 0.5, t * 0.04));
 }
 
+// 霓虹流纹：返回 0..1 的熔岩脉动值（比 fluidNoise 便宜，够用）
+float lavaVein(vec2 uv, float t) {
+    float n1 = snoise(vec3(uv * 0.9, t * 0.07));
+    float n2 = snoise(vec3(uv * 1.7 + 4.3, t * 0.09));
+    return clamp(n1 * 0.6 + n2 * 0.4 + 0.5, 0.0, 1.0);
+}
+
 vec2 curlish(vec2 uv, float t) {
     float eps = 0.02;
     float n = snoise(vec3(uv * 0.8, t));
@@ -250,7 +257,7 @@ void main() {
     grass = mix(grass, grass * (0.55 + 0.9 * n), 0.55);
     vec3 mill = mix(sky, grass, hz);
 
-    // ── 熔岩大理石调色（夜间完整，白天只当折射纹理）──
+    // ── 熔岩大理石调色（夜间霓虹用）──
     vec3 col = mix(light, mid, k);
     col = mix(col, dark, k2 * 0.96);
     col = mix(col, dark * 0.42, k3 * 0.62);
@@ -261,6 +268,28 @@ void main() {
         col = mix(mill, col, 0.30);
         // 从地平线往下压一点光，增加「旧壁纸」的塑料感
         col = mix(col, col * vec3(1.05, 1.02, 0.92), hz * 0.35);
+    } else {
+        // ══ 夜间霓虹：黑底为主，熔岩脉里泛「品红 → 绿 → 红」═
+        // 直接用已有的熔岩大理石场做脉：n/swirl 决定黑里那几条亮脉
+        float pulse = uOrb[1].z;   // 0..1，慢呼吸
+        float vein  = smoothstep(0.56, 0.82, n * 0.75 + swirl * 0.30);
+        float core  = smoothstep(0.80, 0.96, n * 0.75 + swirl * 0.42);
+        // 色相沿流纹游走：同一条脉上从品红滑到绿再到红
+        float hue = fract(swirl * 1.15 - t * 0.085 + n * 0.15);
+        vec3 cMag = vec3(1.00, 0.14, 0.78);
+        vec3 cGrn = vec3(0.18, 1.00, 0.42);
+        vec3 cRed = vec3(1.00, 0.14, 0.10);
+        vec3 neon;
+        if (hue < 0.33)      neon = mix(cMag, cGrn, smoothstep(0.0, 0.33, hue));
+        else if (hue < 0.66) neon = mix(cGrn, cRed, smoothstep(0.33, 0.66, hue));
+        else                 neon = mix(cRed, cMag, smoothstep(0.66, 1.0, hue));
+        // 黑（底）：深到几乎纯黑，只留一点流动的暗紫
+        vec3 night = vec3(0.012, 0.010, 0.028) * (0.7 + 0.6 * n);
+        col = mix(night, neon * 0.92, vein);
+        col += vec3(1.0) * core * 0.30;       // 芯线过曝提白
+        col *= 0.88 + 0.16 * pulse;           // 呼吸明灭
+        // 大面积保持黑：把不是脉的地方压下去
+        col *= mix(0.62, 1.0, vein);
     }
 
     // ── 菲涅尔透镜：按屏幕径向距离做折射 + 边缘色散 ──
@@ -384,7 +413,7 @@ void main() {
       // uOrb[3] = light, uOrb[4] = mid, uOrb[5] = dark
       var u = new Float32Array(24);
       u[0] = W; u[1] = H; u[2] = t; u[3] = t;
-      u[4] = 0; u[5] = 0; u[6] = 0; u[7] = 0;
+      u[4] = 0; u[5] = 0; u[6] = 0.5 + 0.5 * Math.sin(t * 1.15); u[7] = 0;
       u[8] = 0.0; u[9] = theme; u[10] = Math.min(W, H); u[11] = 0;
       u[12] = LIGHT[0]; u[13] = LIGHT[1]; u[14] = LIGHT[2];
       u[16] = MID[0]; u[17] = MID[1]; u[18] = MID[2];
