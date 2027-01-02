@@ -214,7 +214,7 @@
     window.scrollTo(0, 0);
   }
 
-  // ── 隐藏文章：Din Din《合众为一》 ──────────────────────────
+  // ── 隐藏互动：合众为一（拖球游戏 → 下载） ──────────────────
   function openDin() {
     var d = window.AlmosaDin;
     if (!d) { openMissing("合众为一"); return; }
@@ -224,10 +224,86 @@
     $("e-meta").innerHTML = (d.tags || []).map(function (t) {
       return '<span class="tag">' + esc(t) + '</span>';
     }).join("");
-    $("e-body").innerHTML = md(d.body);
-    $("e-foot").innerHTML = "<span>作者：" + esc(d.author) + "</span>";
+    $("e-body").innerHTML = d.html;
+    $("e-foot").innerHTML = "";
     document.title = d.title + " - Almosa 百科";
     window.scrollTo(0, 0);
+    bindDindinGame();
+  }
+
+  // 拖球游戏：把外面所有球拖进大圆里（pointer 拖动，单一实现）
+  function bindDindinGame() {
+    var stage = document.getElementById("dd-stage");
+    if (!stage) return;
+    var big = document.getElementById("dd-target");
+    var balls = [].slice.call(stage.querySelectorAll(".dd-ball"));
+    var doneEl = document.getElementById("dd-done");
+    var need = balls.length;
+
+    // 球初始用 % 定位 → 统一改成 px，免得后面混算
+    var sr0 = stage.getBoundingClientRect();
+    balls.forEach(function (b) {
+      var sb = b.getBoundingClientRect();
+      b.style.left = (sb.left - sr0.left) + "px";
+      b.style.top = (sb.top - sr0.top) + "px";
+    });
+
+    function inBig(ball) {
+      var sb = ball.getBoundingClientRect(), st = big.getBoundingClientRect();
+      var cx = sb.left + sb.width / 2, cy = sb.top + sb.height / 2;
+      var bx = st.left + st.width / 2, by = st.top + st.height / 2;
+      return Math.hypot(cx - bx, cy - by) <= st.width / 2;
+    }
+    function check() {
+      var got = 0;
+      balls.forEach(function (b) {
+        if (b.dataset.in !== "1" && inBig(b)) {
+          b.dataset.in = "1"; b.classList.add("in");
+        }
+        if (b.dataset.in === "1") got++;
+      });
+      if (got >= need && doneEl) {
+        doneEl.hidden = false;
+        doneEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    var cur = null, grabDX = 0, grabDY = 0;
+
+    stage.addEventListener("pointerdown", function (e) {
+      var b = e.target.closest(".dd-ball");
+      if (!b || b.dataset.in === "1") return;
+      e.preventDefault();
+      cur = b;
+      // 记下：手指在球内的偏移（相对球左上角），全程用这个偏移
+      var sb = b.getBoundingClientRect();
+      grabDX = e.clientX - sb.left;
+      grabDY = e.clientY - sb.top;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      b.classList.add("drag");
+    });
+
+    function onMove(e) {
+      if (!cur) return;
+      e.preventDefault();
+      var sr = stage.getBoundingClientRect();
+      var maxX = sr.width - cur.offsetWidth, maxY = sr.height - cur.offsetHeight;
+      var x = e.clientX - sr.left - grabDX;
+      var y = e.clientY - sr.top - grabDY;
+      cur.style.left = Math.max(0, Math.min(maxX, x)) + "px";
+      cur.style.top = Math.max(0, Math.min(maxY, y)) + "px";
+    }
+    function onUp() {
+      if (!cur) return;
+      cur.classList.remove("drag");
+      cur = null;
+      check();
+    }
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerup", onUp);
+    stage.addEventListener("pointercancel", onUp);
+
+    check();
   }
 
   function openMissing(name) {
@@ -248,7 +324,7 @@
     // 隐藏词条：只有搜到它的关键词才出现
     var hidden = window.AlmosaHidden;
     var hitHidden = hidden && (hidden.query.toLowerCase().indexOf(query) >= 0 || query.indexOf(hidden.query.toLowerCase()) >= 0);
-    // 隐藏文章（Din Din 的《合众为一》）
+    // 「合众为一」—— 隐藏互动（拖球游戏 → 下载链接）
     var din = window.AlmosaDin;
     var hitDin = din && (din.query.toLowerCase().indexOf(query) >= 0 || query.indexOf(din.query.toLowerCase()) >= 0);
     showView("view-index");
