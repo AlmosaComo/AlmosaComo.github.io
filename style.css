@@ -909,3 +909,21 @@ html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140
   .topbar-nav { justify-content: flex-start; }
   .topbar-nav a:first-child { margin-left: 0; }
 }
+
+/* 竖屏顶栏：nav 直接折到 brand 下面一行，且整行可横滚，不占两行高 */
+@media (max-width: 720px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+    padding: 0.55rem 0.85rem 0.6rem;
+  }
+  .brand { flex: 1 1 100%; }
+  .topbar-nav {
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 2px;
+  }
+  .topbar-nav a { padding: 0.26rem 0.72rem; font-size: 0.76rem; }
+  .topbar-cta { padding: 0.26rem 0.72rem !important; }
+}
