@@ -214,6 +214,22 @@
     window.scrollTo(0, 0);
   }
 
+  // ── 隐藏文章：Din Din《合众为一》 ──────────────────────────
+  function openDin() {
+    var d = window.AlmosaDin;
+    if (!d) { openMissing("合众为一"); return; }
+    showView("view-entry");
+    $("e-title").textContent = d.title;
+    $("e-sub").textContent = d.author + " · " + d.date;
+    $("e-meta").innerHTML = (d.tags || []).map(function (t) {
+      return '<span class="tag">' + esc(t) + '</span>';
+    }).join("");
+    $("e-body").innerHTML = md(d.body);
+    $("e-foot").innerHTML = "<span>作者：" + esc(d.author) + "</span>";
+    document.title = d.title + " - Almosa 百科";
+    window.scrollTo(0, 0);
+  }
+
   function openMissing(name) {
     showView("view-missing");
     $("missing-name").textContent = name;
@@ -232,17 +248,22 @@
     // 隐藏词条：只有搜到它的关键词才出现
     var hidden = window.AlmosaHidden;
     var hitHidden = hidden && (hidden.query.toLowerCase().indexOf(query) >= 0 || query.indexOf(hidden.query.toLowerCase()) >= 0);
+    // 隐藏文章（Din Din 的《合众为一》）
+    var din = window.AlmosaDin;
+    var hitDin = din && (din.query.toLowerCase().indexOf(query) >= 0 || query.indexOf(din.query.toLowerCase()) >= 0);
     showView("view-index");
-    box.innerHTML = '<h2>搜索结果：' + esc(query) + ' <span class="cnt">' + (hits.length + (hitHidden ? 1 : 0)) + ' 条</span></h2>' +
+    box.innerHTML = '<h2>搜索结果：' + esc(query) + ' <span class="cnt">' + (hits.length + (hitHidden ? 1 : 0) + (hitDin ? 1 : 0)) + ' 条</span></h2>' +
       (hitHidden ? '<ul class="entry-list"><li><a href="#hidden">' + esc(hidden.title) + '</a>' +
         '<span class="tagline">' + esc(hidden.tagline) + "</span></li></ul>" : "") +
+      (hitDin ? '<ul class="entry-list"><li><a href="#dindin">' + esc(din.title) + '</a>' +
+        '<span class="tagline">' + esc(din.author) + ' · ' + esc(din.date) + "</span></li></ul>" : "") +
       (hits.length
         ? '<ul class="entry-list">' + hits.map(function (it) {
             return '<li><a href="#doc=' + encodeURIComponent(it.path) + '">' + esc(it.title) + "</a>" +
               '<span class="tagline">' + esc(it.excerpt || "").slice(0, 60) + "</span>" +
               '<span class="date">' + esc(fmtTime(it.time)) + "</span></li>";
           }).join("") + "</ul>"
-        : (hitHidden ? "" : '<p class="empty">没有找到包含「' + esc(query) + '」的条目。</p>'));
+        : ((hitHidden || hitDin) ? "" : '<p class="empty">没有找到包含「' + esc(query) + '」的条目。</p>'));
     if ($("q")) $("q").value = query;
   }
 
@@ -280,6 +301,7 @@
     }
     if (h.indexOf("q=") === 0) { runSearch(h.slice(2)); return; }
     if (h === "hidden" || h === "金汞齐") { openHidden(); return; }
+    if (h === "dindin" || h === "合众为一") { openDin(); return; }
     if (h === "random") {
       if (!items.length) return;
       var pick = items[Math.floor(Math.random() * items.length)];
