@@ -818,14 +818,28 @@ html[data-theme="day"] .hero {
   /* SVG 描边是 #111：白天用正片叠底，夜间反白 */
   filter: none;
 }
+.hero-body { min-width: 0; }
+
+/* hero 两栏：文字在左，3D 铜标贴右、垂直居中，不占正文行 */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.hero-body { flex: 1 1 auto; }
 .hero-logo {
   display: block;
-  width: min(260px, 46vw);
-  height: min(260px, 46vw);
-  margin: 0 0 1.1rem;
+  flex: 0 0 auto;
+  width: clamp(200px, 30vw, 340px);
+  height: clamp(200px, 30vw, 340px);
+  margin: 0;
   opacity: 0.96;
 }
 canvas.hero-logo { touch-action: pan-y; }
+@media (max-width: 720px) {
+  .hero { flex-direction: column; align-items: flex-start; }
+  .hero-logo { width: min(200px, 44vw); height: min(200px, 44vw); }
+}
 html[data-theme="night"] .brand-logo { filter: invert(1) drop-shadow(0 0 10px rgba(120,230,255,0.55)); }
 html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140,0.28)); }
 @media (max-width: 640px) {
