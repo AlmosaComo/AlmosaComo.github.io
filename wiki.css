@@ -1,0 +1,246 @@
+/* Almosa 百科 · 维基百科式条目界面
+ * 走 90 年代 HTML 页面感：纯白底、衬线正文、红色边框、蓝色下划线链接
+ */
+:root {
+  --link: #0b57d0;
+  --link-visited: #6b3fa0;
+  --red: #b00000;
+  --border: #b9b9b9;
+  --line: #d0d0d0;
+  --panel: #f4f4f4;
+  --fg: #111;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #f6f6f4;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.78;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:visited { color: var(--link-visited); }
+
+/* ── 顶栏 ── */
+.wiki-top {
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef6 100%);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 1px 0 #fff inset;
+}
+.wiki-top-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0.55rem 1rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.wiki-brand {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--serif); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em;
+  color: #111;
+}
+.wiki-brand img { height: 22px; width: auto; }
+.wiki-brand-sub { font-size: 0.72rem; font-weight: 400; color: #555; margin-left: 0.2em; letter-spacing: 0.1em; }
+.wiki-search { display: flex; gap: 0.2rem; flex: 1 1 240px; max-width: 460px; }
+.wiki-search input {
+  flex: 1; min-width: 0;
+  font-family: var(--sans); font-size: 0.86rem;
+  padding: 0.32rem 0.55rem;
+  border: 2px solid #9bb; border-radius: 2px;
+  background: #fff;
+}
+.wiki-search button {
+  font-family: var(--sans); font-size: 0.8rem;
+  padding: 0.32rem 0.9rem;
+  border: 2px solid #9bb; border-radius: 2px;
+  background: linear-gradient(180deg,#fbfbfb,#e2e2e2);
+  cursor: pointer;
+}
+.wiki-links { display: flex; gap: 0.9rem; font-family: var(--sans); font-size: 0.82rem; }
+.wiki-links a { color: var(--link); }
+
+/* ── 三栏布局 ── */
+.wiki-layout {
+  max-width: 1180px; margin: 0 auto; padding: 1rem 1rem 2.5rem;
+  display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 1.2rem;
+  align-items: start;
+}
+.wiki-side { font-family: var(--sans); }
+.wiki-right { display: none; }
+.side-box {
+  background: #fff; border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+  padding: 0.5rem 0.6rem 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.side-title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; color: #555;
+  margin-bottom: 0.35rem; text-transform: uppercase;
+}
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-list li { margin: 0.15rem 0; font-size: 0.86rem; }
+.side-list li.loading { color: #888; }
+.side-list a { color: var(--link); }
+.side-stat { font-size: 0.8rem; color: #444; line-height: 1.7; }
+
+/* ── 主区 ── */
+.wiki-main { min-width: 0; }
+.wiki-tabs {
+  display: flex; align-items: flex-end; gap: 0.25rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+  font-family: var(--sans);
+}
+.wiki-tabs .tab {
+  font-size: 0.82rem; padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border); border-bottom: none;
+  background: #f4f4f4; color: var(--link);
+  border-radius: 2px 2px 0 0;
+}
+.wiki-tabs .tab.active { background: #fff; color: #111; font-weight: 600; border-bottom: 1px solid #fff; margin-bottom: -1px; }
+.wiki-tabs .tab-spacer { flex: 1; }
+.wiki-tabs .tab-btn {
+  font-family: var(--sans); font-size: 0.78rem; cursor: pointer;
+  padding: 0.26rem 0.8rem; border: 1px solid #9bb; border-radius: 2px;
+  background: linear-gradient(180deg,#fff,#e2e2e2); color: #223;
+}
+
+.wiki-page {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 1.6rem 1.9rem 2rem;
+  border-radius: 2px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.page-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.9rem;
+  margin: 0 0 0.3rem;
+  line-height: 1.25;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35rem;
+}
+.page-sub { font-size: 0.8rem; color: #666; font-family: var(--sans); margin-bottom: 1.1rem; }
+.wiki-lead { font-size: 0.98rem; }
+.wiki-lead p { margin: 0 0 0.9rem; }
+
+/* 目录 */
+.toc {
+  background: #f8f9fb; border: 1px solid var(--line);
+  padding: 0.55rem 1rem; margin: 1.1rem 0 1.4rem;
+  font-family: var(--sans); font-size: 0.86rem;
+}
+.toc-title { font-weight: 700; margin-bottom: 0.2rem; }
+.toc ol { margin: 0; padding-left: 1.5rem; }
+.toc li { margin: 0.1rem 0; }
+
+h2 {
+  font-family: var(--serif); font-weight: 400; font-size: 1.4rem;
+  margin: 1.6rem 0 0.5rem; border-bottom: 1px solid var(--line); padding-bottom: 0.22rem;
+}
+h3 { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; margin: 1.1rem 0 0.4rem; }
+h4 { font-family: var(--serif); font-weight: 500; font-size: 1rem; margin: 0.8rem 0 0.3rem; }
+
+/* 条目列表 */
+.cat-block { margin-bottom: 0.6rem; }
+.cat-block h2 { display: flex; align-items: baseline; gap: 0.6rem; }
+.cat-block h2 .cnt { font-size: 0.72rem; font-family: var(--sans); color: #777; }
+.entry-list { list-style: none; margin: 0.4rem 0 0.9rem; padding: 0; }
+.entry-list li {
+  margin: 0.28rem 0; padding: 0.12rem 0 0.12rem 0.2rem;
+  border-bottom: 1px dotted #e5e5e5;
+  display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+.entry-list .date { font-family: var(--sans); font-size: 0.72rem; color: #888; margin-left: auto; white-space: nowrap; }
+.entry-list .tagline { font-family: var(--sans); font-size: 0.78rem; color: #666; }
+
+/* 最近更改 */
+.recent-list { list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.9rem; }
+.recent-list li { padding: 0.22rem 0; border-bottom: 1px dotted #e8e8e8; display: flex; gap: 0.5rem; }
+.recent-list .when { font-family: var(--sans); font-size: 0.74rem; color: #888; white-space: nowrap; }
+
+/* ── 条目正文（wiki 风格排版） ── */
+.entry-head .page-title { border-bottom: none; padding-bottom: 0; }
+.entry-meta {
+  font-family: var(--sans); font-size: 0.78rem; color: #555;
+  padding: 0.45rem 0 0.2rem;
+}
+.entry-meta .tag {
+  display: inline-block; margin-right: 0.35rem;
+  border: 1px solid #d5d5d5; background: #f7f7f7; border-radius: 3px;
+  padding: 0.02rem 0.4rem; font-size: 0.72rem; color: #444;
+}
+.wiki-rule { border: none; border-top: 1px solid var(--line); margin: 0.6rem 0 1.1rem; }
+.entry-body { font-size: 0.98rem; }
+.entry-body p { margin: 0 0 0.9rem; }
+.entry-body a { text-decoration: underline; }
+.entry-body h1 { font-size: 1.55rem; font-weight: 400; }
+.entry-body h2 { font-size: 1.3rem; border-bottom: 1px solid var(--line); }
+.entry-body h3 { font-size: 1.08rem; }
+.entry-body blockquote {
+  margin: 1rem 0; padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid #c9d3df; color: #333;
+}
+.entry-body ul, .entry-body ol { padding-left: 1.7rem; }
+.entry-body li { margin: 0.25rem 0; }
+.entry-body table {
+  border-collapse: collapse; width: 100%; margin: 0.9rem 0 1.2rem;
+  font-family: var(--sans); font-size: 0.86rem;
+  border: 1px solid var(--border);
+  background: #fbfbfb;
+}
+.entry-body th, .entry-body td { border: 1px solid #c8c8c8; padding: 0.3rem 0.55rem; text-align: left; }
+.entry-body th { background: #eef1f6; font-weight: 600; }
+.entry-body code {
+  font-family: "JetBrains Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.85em; background: #f2f4f7; border: 1px solid #dfe3e9; padding: 0.02em 0.3em;
+}
+.entry-body pre {
+  background: #f5f7fa; border: 1px solid var(--line); padding: 0.8rem 0.9rem;
+  overflow-x: auto; font-size: 0.8rem; line-height: 1.6;
+}
+.entry-body img { max-width: 100%; height: auto; }
+.entry-foot {
+  margin-top: 1.6rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
+  font-family: var(--sans); font-size: 0.82rem; color: #555;
+}
+.entry-foot a { color: var(--link); }
+
+.noarticle { font-size: 0.95rem; }
+.noarticle em { font-style: normal; font-weight: 600; }
+
+/* 空/无结果 */
+.empty { font-family: var(--sans); font-size: 0.88rem; color: #777; }
+
+/* ── 页脚 ── */
+.wiki-foot {
+  max-width: 1180px; margin: 0 auto; padding: 0.8rem 1rem 2.4rem;
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-family: var(--sans); font-size: 0.76rem; color: #777;
+  border-top: 1px solid var(--line);
+}
+
+/* ── 响应式 ── */
+@media (min-width: 1024px) {
+  .wiki-layout { grid-template-columns: 190px minmax(0,1fr) 190px; }
+  .wiki-right { display: block; }
+}
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .wiki-top-inner { gap: 0.45rem; padding: 0.5rem 0.8rem; }
+  .wiki-search { order: 3; flex: 1 1 100%; max-width: none; }
+  .wiki-links { margin-left: auto; font-size: 0.78rem; }
+  .wiki-layout { grid-template-columns: 1fr; padding: 0.8rem 0.7rem 2rem; gap: 0.8rem; }
+  .wiki-side { order: 2; }
+  .wiki-main { order: 1; }
+  .wiki-page { padding: 1.1rem 1.05rem 1.5rem; }
+  .page-title { font-size: 1.5rem; }
+  .entry-body table { display: block; overflow-x: auto; }
+  .entry-list li { flex-direction: column; gap: 0.05rem; }
+  .entry-list .date { margin-left: 0; }
+}
