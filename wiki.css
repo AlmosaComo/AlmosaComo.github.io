@@ -292,3 +292,41 @@ h4 { font-family: var(--serif); font-weight: 500; font-size: 1rem; margin: 0.8re
 }
 .decoder-mini .dec-out.bad { background: #ffecec; border-color: #d99; }
 .hint { font-size: 0.84rem; color: #666; }
+
+/* ── 合众为一 · 拖球小游戏 ── */
+.dd-stage {
+  position: relative;
+  width: 100%; max-width: 520px; height: 300px;
+  margin: 0.6rem auto 0.8rem;
+  background: #fafafa; border: 1px solid #ccc;
+  overflow: hidden;
+  touch-action: none;
+  -ms-touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dd-target {
+  position: absolute; left: 50%; top: 50%;
+  width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  border: 3px dashed #b00000; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #f4e9e9 100%);
+}
+.dd-ball {
+  position: absolute; width: 34px; height: 34px;
+  border-radius: 50%; cursor: grab;
+  -webkit-user-drag: none;
+  user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8 0%, #d9a13b 55%, #8a5a17 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+  touch-action: none;
+}
+.dd-ball.drag { cursor: grabbing; box-shadow: 0 4px 10px rgba(0,0,0,0.45); z-index: 5; }
+.dd-ball.in { background: radial-gradient(circle at 35% 30%, #b9e3ff 0%, #4f8fd0 55%, #1a4a82 100%); cursor: default; }
+.dd-done { text-align: center; padding: 0.6rem 0 0.2rem; }
+.dd-done-t { font-size: 1rem; margin: 0 0 0.4rem; }
+.dd-link {
+  display: inline-block; padding: 0.35rem 1rem;
+  border: 2px solid #9bb; background: linear-gradient(180deg,#fff,#e2e2e2);
+  color: #0b57d0; font-size: 0.9rem;
+}
+.dd-link:hover { background: #eef6ff; }
