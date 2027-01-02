@@ -240,6 +240,8 @@
     }));
     renderChips();
     renderFeed();
+    var ec = $("entry-count");
+    if (ec) ec.textContent = all.length;
     setStatus("已登记 " + all.length + " 条观察记录 · " + fmtTime(new Date().toISOString()) +
               "（来源 " + source + "，每 2 分钟自动刷新）");
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), feed: all })); } catch (e) {}
@@ -338,31 +340,38 @@
   // ── wire up ─────────────────────────────────────────────
   document.addEventListener("DOMContentLoaded", function () {
     modal = $("modal");
+    if (!modal) { /* 首页已把观察记录移入 wiki 子界面，无 modal 时静默降级 */ }
     var y = $("year"); if (y) y.textContent = new Date().getFullYear();
 
-    $("filter-chips").addEventListener("click", function (e) {
+    var fc = $("filter-chips");
+    if (fc) fc.addEventListener("click", function (e) {
       var b = e.target.closest(".chip");
       if (!b) return;
       activeCat = b.getAttribute("data-cat");
       renderChips(); renderFeed();
     });
 
-    $("feed-list").addEventListener("click", function (e) {
+    var fl = $("feed-list");
+    if (fl) fl.addEventListener("click", function (e) {
       var el = e.target.closest(".item");
       if (!el) return;
       var it = feed[+el.getAttribute("data-idx")];
       if (it) openItem(it);
     });
 
-    $("refresh").addEventListener("click", function () {
+    var rf = $("refresh");
+    if (rf) rf.addEventListener("click", function () {
       try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
       feed = []; loadAll();
     });
 
-    $("modal-close").addEventListener("click", closeModal);
-    modal.addEventListener("click", function (e) {
-      if (e.target.hasAttribute("data-close")) closeModal();
-    });
+    if (modal) {
+      var mc = $("modal-close");
+      if (mc) mc.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target.hasAttribute("data-close")) closeModal();
+      });
+    }
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeModal();
     });
