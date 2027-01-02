@@ -903,3 +903,9 @@ html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140
   .topbar-nav a { white-space: nowrap; flex: 0 0 auto; }
   .brand { flex: 0 0 auto; }
 }
+
+/* 竖屏顶栏导航：可横滚，但别把前面的项滚出视野（初始对齐最左） */
+@media (max-width: 720px) {
+  .topbar-nav { justify-content: flex-start; }
+  .topbar-nav a:first-child { margin-left: 0; }
+}
