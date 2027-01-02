@@ -820,14 +820,14 @@ html[data-theme="day"] .hero {
 }
 .hero-logo {
   display: block;
-  width: min(240px, 42vw); height: auto;
+  width: min(260px, 46vw);
+  height: min(260px, 46vw);
   margin: 0 0 1.1rem;
-  opacity: 0.92;
+  opacity: 0.96;
 }
-html[data-theme="night"] .brand-logo,
-html[data-theme="night"] .hero-logo { filter: invert(1) drop-shadow(0 0 10px rgba(120,230,255,0.55)); }
-html[data-theme="day"] .brand-logo,
-html[data-theme="day"] .hero-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140,0.28)); }
+canvas.hero-logo { touch-action: pan-y; }
+html[data-theme="night"] .brand-logo { filter: invert(1) drop-shadow(0 0 10px rgba(120,230,255,0.55)); }
+html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140,0.28)); }
 @media (max-width: 640px) {
   .hero-logo { width: min(170px, 46vw); }
   .brand-logo { height: 1.25em; }
