@@ -200,6 +200,46 @@
     document.title = it.title + " - Almosa 百科";
   }
 
+  // ── 隐藏词条 ─────────────────────────────────────────────
+  function openHidden() {
+    var hd = window.AlmosaHidden;
+    if (!hd) { openMissing("hidden"); return; }
+    showView("view-entry");
+    $("e-title").textContent = hd.title;
+    $("e-sub").textContent = hd.name + " · " + hd.title;
+    $("e-meta").innerHTML = hd.tagline;
+    $("e-body").innerHTML = hd.html;
+    $("e-foot").innerHTML = '<a href="#all">返回条目索引</a>';
+    document.title = hd.title + " - Almosa 百科";
+    window.scrollTo(0, 0);
+    bindHiddenDecoder();
+  }
+
+  function bindHiddenDecoder() {
+    var keyEl = $("hd-key"), outEl = $("hd-out"), runEl = $("hd-run"), clrEl = $("hd-clear");
+    var ciphEl = $("hidden-cipher");
+    if (!keyEl || !outEl || !runEl || !ciphEl) return;
+    runEl.onclick = function () {
+      var text = ciphEl.textContent, key = keyEl.value;
+      if (!window.AlmosaCipher) return;
+      var plain = window.AlmosaCipher.decrypt(text, key);
+      outEl.hidden = false;
+      outEl.textContent = plain;
+      // 乱码判定
+      var good = 0, n = 0;
+      for (var i = 0; i < plain.length; i++) {
+        var cp = plain.codePointAt(i); if (cp > 0xffff) i++;
+        n++;
+        if ((cp >= 0x20 && cp <= 0x7e) || (cp >= 0x4e00 && cp <= 0x9fff) ||
+            (cp >= 0x3000 && cp <= 0x303f) || (cp >= 0xff00 && cp <= 0xffef)) good++;
+      }
+      var bad = n > 0 && good / n < 0.5;
+      outEl.className = "dec-out" + (bad ? " bad" : "");
+      if (bad) outEl.textContent = plain + "\n\n（钥匙不对，解出来还是乱码）";
+    };
+    clrEl.onclick = function () { keyEl.value = ""; outEl.hidden = true; outEl.textContent = ""; };
+  }
+
   function openMissing(name) {
     showView("view-missing");
     $("missing-name").textContent = name;
@@ -215,15 +255,20 @@
     var hits = items.filter(function (it) {
       return (it.title + " " + (it.body || "") + " " + it.path).toLowerCase().indexOf(query) >= 0;
     });
+    // 隐藏词条：只有搜到它的关键词才出现
+    var hidden = window.AlmosaHidden;
+    var hitHidden = hidden && (hidden.query.toLowerCase().indexOf(query) >= 0 || query.indexOf(hidden.query.toLowerCase()) >= 0);
     showView("view-index");
-    box.innerHTML = '<h2>搜索结果：' + esc(query) + ' <span class="cnt">' + hits.length + ' 条</span></h2>' +
+    box.innerHTML = '<h2>搜索结果：' + esc(query) + ' <span class="cnt">' + (hits.length + (hitHidden ? 1 : 0)) + ' 条</span></h2>' +
+      (hitHidden ? '<ul class="entry-list"><li><a href="#hidden">' + esc(hidden.title) + '</a>' +
+        '<span class="tagline">' + esc(hidden.tagline) + "</span></li></ul>" : "") +
       (hits.length
         ? '<ul class="entry-list">' + hits.map(function (it) {
             return '<li><a href="#doc=' + encodeURIComponent(it.path) + '">' + esc(it.title) + "</a>" +
               '<span class="tagline">' + esc(it.excerpt || "").slice(0, 60) + "</span>" +
               '<span class="date">' + esc(fmtTime(it.time)) + "</span></li>";
           }).join("") + "</ul>"
-        : '<p class="empty">没有找到包含「' + esc(query) + '」的条目。</p>');
+        : (hitHidden ? "" : '<p class="empty">没有找到包含「' + esc(query) + '」的条目。</p>'));
     if ($("q")) $("q").value = query;
   }
 
@@ -260,6 +305,7 @@
       return;
     }
     if (h.indexOf("q=") === 0) { runSearch(h.slice(2)); return; }
+    if (h === "hidden" || h === "金汞齐") { openHidden(); return; }
     if (h === "random") {
       if (!items.length) return;
       var pick = items[Math.floor(Math.random() * items.length)];
