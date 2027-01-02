@@ -927,3 +927,26 @@ html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140
   .topbar-nav a { padding: 0.26rem 0.72rem; font-size: 0.76rem; }
   .topbar-cta { padding: 0.26rem 0.72rem !important; }
 }
+
+/* ── 观察记录入口卡：跳去 Almosa 百科子界面 ─────────────── */
+.big-link { margin: 0.9rem 0 0.7rem; }
+.go-wiki {
+  display: inline-block;
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  border: 1px solid rgba(255,255,255,0.7);
+  background: linear-gradient(180deg, #ffffff 0%, #cfe4f8 48%, #7fb3e3 52%, #a9d3f2 100%);
+  color: #08335f !important;
+  box-shadow: 0 1px 0 #fff inset, 0 6px 16px rgba(8,40,80,0.28);
+}
+.go-wiki:hover { filter: brightness(1.06); border-color: #fff; }
+html[data-theme="night"] .go-wiki {
+  background: linear-gradient(180deg, #fff 0%, #9be9ff 46%, #ff56e0 56%, #c04dff 100%);
+  color: #0a0418 !important;
+  box-shadow: 0 0 20px rgba(255,80,230,0.55), 0 1px 0 rgba(255,255,255,0.8) inset;
+}
