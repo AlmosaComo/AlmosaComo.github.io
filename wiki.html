@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almosa 百科 · 观察记录</title>
+<meta name="description" content="Almosa 百科 —— 观察记录总索引，维基百科式条目。">
+<link rel="stylesheet" href="wiki.css?v=1">
+</head>
+<body>
+
+<header class="wiki-top">
+  <div class="wiki-top-inner">
+    <a class="wiki-brand" href="index.html">
+      <img src="logo.svg" alt="" aria-hidden="true">
+      <span>Almosa<span class="wiki-brand-sub">百科</span></span>
+    </a>
+    <form class="wiki-search" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="搜索条目 …" autocomplete="off">
+      <button type="button" id="q-go">搜索</button>
+    </form>
+    <nav class="wiki-links">
+      <a href="index.html">首页</a>
+      <a href="#recent">最近更改</a>
+      <a href="feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wiki-layout">
+
+  <!-- 左侧导航（红色 retro 边框） -->
+  <aside class="wiki-side">
+    <div class="side-box">
+      <div class="side-title">导航</div>
+      <ul class="side-list" id="cat-nav">
+        <li class="loading">读取中 …</li>
+      </ul>
+    </div>
+    <div class="side-box">
+      <div class="side-title">工具</div>
+      <ul class="side-list">
+        <li><a href="index.html">回到门户</a></li>
+        <li><a href="feed.xml">RSS 订阅</a></li>
+        <li><a href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub 组织</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- 中间主区 -->
+  <main class="wiki-main">
+    <div class="wiki-tabs" id="tabs">
+      <a class="tab active" href="#all">条目</a>
+      <a class="tab" href="#recent">最近更改</a>
+      <a class="tab" href="#random" id="random-link">随机条目</a>
+      <span class="tab-spacer"></span>
+      <button class="tab-btn" id="refresh" type="button">刷新 ⟳</button>
+    </div>
+
+    <div class="wiki-page" id="wiki-page">
+
+      <!-- 首页（索引） -->
+      <section id="view-index">
+        <h1 class="page-title">Almosa 百科</h1>
+        <div class="page-sub">来自 Almosa 观察记录的自由百科 · 目前共 <span id="count-entries">—</span> 条条目</div>
+
+        <div class="wiki-lead">
+          <p><strong>Almosa 百科</strong>是本域观察记录的公开索引。每一条记录就是一个条目，
+          分成六个分区：世界总纲、人物、地区、科技、阵营、传说。</p>
+          <p>条目按最后一次落笔的时间排列，越新越靠前。点开条目可看全文。</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">目录</div>
+          <ol id="toc">
+            <li><a href="#cat-almosa-world">世界总纲</a></li>
+            <li><a href="#cat-almosa-characters">人物</a></li>
+            <li><a href="#cat-almosa-regions">地区</a></li>
+            <li><a href="#cat-almosa-tech">科技</a></li>
+            <li><a href="#cat-almosa-factions">阵营</a></li>
+            <li><a href="#cat-almosa-lore">传说</a></li>
+          </ol>
+        </div>
+
+        <div id="index-cats"></div>
+
+        <h2 id="recent">最近更改</h2>
+        <ul class="recent-list" id="recent-list"></ul>
+      </section>
+
+      <!-- 条目页 -->
+      <section id="view-entry" hidden>
+        <div class="entry-head">
+          <h1 class="page-title" id="e-title">…</h1>
+          <div class="page-sub" id="e-sub">…</div>
+        </div>
+        <div class="entry-meta" id="e-meta"></div>
+        <hr class="wiki-rule">
+        <div class="entry-body" id="e-body"></div>
+        <div class="entry-foot" id="e-foot"></div>
+      </section>
+
+      <!-- 重名/无结果 -->
+      <section id="view-missing" hidden>
+        <h1 class="page-title">没有这个条目</h1>
+        <p class="noarticle">Almosa 百科目前没有名为 <em id="missing-name"></em> 的条目。
+        你可以到 <a href="index.html">门户首页</a> 或 <a href="#all">条目索引</a> 再找找。</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 右侧 toolbox（retro 风格） -->
+  <aside class="wiki-right">
+    <div class="side-box">
+      <div class="side-title">工具箱</div>
+      <ul class="side-list">
+        <li><a href="#all">全部条目</a></li>
+        <li><a href="feed.json" target="_blank" rel="noopener">feed.json</a></li>
+        <li><a href="feed.xml" target="_blank" rel="noopener">feed.xml</a></li>
+      </ul>
+    </div>
+    <div class="side-box">
+      <div class="side-title">统计</div>
+      <div class="side-stat" id="side-stat">—</div>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="wiki-foot">
+  <span>Almosa 百科 · 内容来自 AlmosaComo 观察记录</span>
+  <span><a href="index.html">官方门户</a> · <a href="#top">回到顶部</a></span>
+</footer>
+
+<script src="wiki.js?v=1"></script>
+</body>
+</html>
