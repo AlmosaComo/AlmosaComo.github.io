@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Almosa 百科 · 观察记录</title>
 <meta name="description" content="Almosa 百科 —— 观察记录总索引，维基百科式条目。">
-<link rel="stylesheet" href="wiki.css?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo-16.png">
+<link rel="apple-touch-icon" href="logo-180.png">
+<link rel="stylesheet" href="wiki.css?v=3">
 </head>
 <body>
 
 <header class="wiki-top">
   <div class="wiki-top-inner">
     <a class="wiki-brand" href="index.html">
-      <img src="logo.svg" alt="" aria-hidden="true">
+      <img src="logo-32.png" alt="" aria-hidden="true" width="26" height="26">
       <span>Almosa<span class="wiki-brand-sub">百科</span></span>
     </a>
     <form class="wiki-search" role="search" onsubmit="return false">
       <input id="q" type="search" placeholder="搜索条目 …" autocomplete="off">
-      <button type="button" id="q-go">搜索</button>
+      <button type="button" id="q-go"><img class="ic" src="icons/noto-search.svg" alt="">搜索</button>
     </form>
     <nav class="wiki-links">
       <a href="index.html">首页</a>
@@ -40,9 +43,9 @@
     <div class="side-box">
       <div class="side-title">工具</div>
       <ul class="side-list">
-        <li><a href="index.html">回到门户</a></li>
-        <li><a href="feed.xml">RSS 订阅</a></li>
-        <li><a href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub 组织</a></li>
+        <li><a href="index.html"><img class="ic" src="icons/noto-globe.svg" alt="">回到门户</a></li>
+        <li><a href="feed.xml"><img class="ic" src="icons/noto-mail.svg" alt="">RSS 订阅</a></li>
+        <li><a href="https://github.com/AlmosaComo" target="_blank" rel="noopener"><img class="ic" src="icons/noto-gear.svg" alt="">GitHub 组织</a></li>
       </ul>
     </div>
   </aside>
@@ -54,7 +57,7 @@
       <a class="tab" href="#recent">最近更改</a>
       <a class="tab" href="#random" id="random-link">随机条目</a>
       <span class="tab-spacer"></span>
-      <button class="tab-btn" id="refresh" type="button">刷新 ⟳</button>
+      <button class="tab-btn" id="refresh" type="button"><img class="ic" src="icons/noto-gear.svg" alt="">刷新</button>
     </div>
 
     <div class="wiki-page" id="wiki-page">
@@ -114,9 +117,9 @@
     <div class="side-box">
       <div class="side-title">工具箱</div>
       <ul class="side-list">
-        <li><a href="#all">全部条目</a></li>
-        <li><a href="feed.json" target="_blank" rel="noopener">feed.json</a></li>
-        <li><a href="feed.xml" target="_blank" rel="noopener">feed.xml</a></li>
+        <li><a href="#all"><img class="ic" src="icons/noto-books.svg" alt="">全部条目</a></li>
+        <li><a href="feed.json" target="_blank" rel="noopener"><img class="ic" src="icons/noto-page.svg" alt="">feed.json</a></li>
+        <li><a href="feed.xml" target="_blank" rel="noopener"><img class="ic" src="icons/noto-page.svg" alt="">feed.xml</a></li>
       </ul>
     </div>
     <div class="side-box">
@@ -132,6 +135,6 @@
   <span><a href="index.html">官方门户</a> · <a href="#top">回到顶部</a></span>
 </footer>
 
-<script src="wiki.js?v=1"></script>
+<script src="wiki.js?v=2"></script>
 </body>
 </html>
