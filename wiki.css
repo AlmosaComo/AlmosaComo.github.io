@@ -244,3 +244,25 @@ h4 { font-family: var(--serif); font-weight: 500; font-size: 1rem; margin: 0.8re
   .entry-list li { flex-direction: column; gap: 0.05rem; }
   .entry-list .date { margin-left: 0; }
 }
+
+/* ── retro 小图标（iconify / noto emoji 风格） ── */
+.ic {
+  width: 1.05em; height: 1.05em;
+  vertical-align: -0.16em;
+  margin-right: 0.4em;
+  image-rendering: auto;
+}
+.side-list .ic { width: 1.1em; height: 1.1em; }
+.wiki-search button .ic { vertical-align: -0.2em; }
+.tab-btn .ic { vertical-align: -0.2em; }
+
+/* 分类标题旁的小图标 */
+.cat-block h2 .cat-ic {
+  width: 1.15em; height: 1.15em; vertical-align: -0.18em; margin-right: 0.35em;
+}
+/* 条目列表项前的图标 */
+.entry-list li .doc-ic {
+  width: 1em; height: 1em; vertical-align: -0.14em; opacity: 0.85;
+}
+/* 品牌图标 */
+.wiki-brand img { image-rendering: -webkit-optimize-contrast; }
