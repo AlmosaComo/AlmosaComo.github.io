@@ -5,12 +5,12 @@
   "use strict";
 
   var CATS = [
-    { repo: "almosa-world",      name: "世界总纲" },
-    { repo: "almosa-characters", name: "人物" },
-    { repo: "almosa-regions",    name: "地区" },
-    { repo: "almosa-tech",       name: "科技" },
-    { repo: "almosa-factions",   name: "阵营" },
-    { repo: "almosa-lore",       name: "传说" }
+    { repo: "almosa-world",      name: "世界总纲", icon: "icons/noto-globe.svg" },
+    { repo: "almosa-characters", name: "人物",     icon: "icons/noto-book.svg" },
+    { repo: "almosa-regions",    name: "地区",     icon: "icons/noto-cardbox.svg" },
+    { repo: "almosa-tech",       name: "科技",     icon: "icons/noto-desktop.svg" },
+    { repo: "almosa-factions",   name: "阵营",     icon: "icons/noto-scroll.svg" },
+    { repo: "almosa-lore",       name: "传说",     icon: "icons/noto-books.svg" }
   ];
 
   var items = [];
@@ -76,7 +76,7 @@
       var h = line.match(/^(#{1,6})\s+(.*)$/);
       if (h) { closeList(); out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); i++; continue; }
 
-      if (/^\s*>\s?/.test(line)) { closeList(); out.push("<blockquote>" + inline(line.replace(/^\s*>\s?/, "")) + "</blockquote>"); i++; continue; }
+      if (/^\s*(&gt;|>)\s?/.test(line)) { closeList(); out.push("<blockquote>" + inline(line.replace(/^\s*(&gt;|>)\s?/, "")) + "</blockquote>"); i++; continue; }
 
       var ul = line.match(/^\s*[-*+]\s+(.*)$/);
       if (ul) { if (inList !== "ul") { closeList(); out.push("<ul>"); inList = "ul"; } out.push("<li>" + inline(ul[1]) + "</li>"); i++; continue; }
@@ -90,7 +90,7 @@
       while (i < lines.length && !/^\s*$/.test(lines[i]) &&
              !/^(#{1,6})\s/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) &&
              !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^\s*\|/.test(lines[i]) &&
-             !/^\s*>\s?/.test(lines[i]) && !/^\u0000C/.test(lines[i])) { para.push(lines[i]); i++; }
+             !/^\s*(&gt;|>)\s?/.test(lines[i]) && !/^\u0000C/.test(lines[i])) { para.push(lines[i]); i++; }
       out.push("<p>" + inline(para.join(" ")) + "</p>");
     }
     closeList();
@@ -128,7 +128,7 @@
     var html = '<li><a href="#all">全部条目</a></li>';
     CATS.forEach(function (c) {
       var n = items.filter(function (x) { return x.repo === c.repo; }).length;
-      html += '<li><a href="#cat=' + c.repo + '">' + esc(c.name) + "</a> <span style='color:#888'>(" + n + ")</span></li>";
+      html += '<li><a href="#cat=' + c.repo + '"><img class="ic" src="' + c.icon + '" alt="">' + esc(c.name) + "</a> <span style='color:#888'>(" + n + ")</span></li>";
     });
     nav.innerHTML = html;
     var stat = $("side-stat");
@@ -149,13 +149,13 @@
     CATS.forEach(function (c) {
       var list = items.filter(function (x) { return x.repo === c.repo; });
       html += '<div class="cat-block" id="cat-' + c.repo + '">';
-      html += '<h2>' + esc(c.name) + ' <span class="cnt">' + list.length + ' 条</span></h2>';
+      html += '<h2><img class="cat-ic" src="' + c.icon + '" alt="">' + esc(c.name) + ' <span class="cnt">' + list.length + ' 条</span></h2>';
       if (!list.length) {
         html += '<p class="empty">这个分区还没有条目。</p>';
       } else {
         html += '<ul class="entry-list">';
         list.forEach(function (it) {
-          html += '<li><a href="#doc=' + encodeURIComponent(it.path) + '">' + esc(it.title) + "</a>" +
+          html += '<li><img class="doc-ic" src="icons/noto-page.svg" alt=""><a href="#doc=' + encodeURIComponent(it.path) + '">' + esc(it.title) + "</a>" +
             '<span class="tagline">' + esc(it.excerpt || "").slice(0, 46) + "</span>" +
             '<span class="date">' + esc(fmtTime(it.time)) + "</span></li>";
         });
@@ -189,7 +189,10 @@
     $("e-meta").innerHTML =
       "最后更新 " + esc(fmtTime(it.time)) +
       (tags.length ? tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") : "");
-    $("e-body").innerHTML = md(it.body || "");
+    var bodyHtml = md(it.body || "");
+    // 正文里的第一个 h1 与条目标题重复时去掉（标题已在页头）
+    bodyHtml = bodyHtml.replace(/^\s*<h1>[\s\S]*?<\/h1>\s*/, "");
+    $("e-body").innerHTML = bodyHtml;
     $("e-foot").innerHTML =
       '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">查看 GitHub 原始档案 ↗</a>' +
       ' &nbsp;·&nbsp; <a href="#all">返回条目索引</a>';
