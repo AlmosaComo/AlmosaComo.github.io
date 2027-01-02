@@ -34,15 +34,20 @@
     if (!keyEl || !inEl || !runEl || !outEl) return;
 
     function isGarbage(s) {
-      // 解出来的东西如果还是大量乱码（非汉字/非拉丁/非标点），说明密钥不对
+      // 解出来的结果若是乱码 → 大部分字符落在「无意义码位」（非 ASCII / 非常用汉字 /
+      // 非常用标点 / 非 CJK 扩展）；有正常文字时，空格与常见标点会大量出现。
       if (!s) return false;
-      var junk = 0, n = 0;
+      var good = 0, n = 0;
       for (var i = 0; i < s.length; i++) {
-        var c = s.codePointAt(i);
+        var cp = s.codePointAt(i);
+        if (cp > 0xffff) i++;             // astral
         n++;
-        if (c > 0x2fff) junk++;          // 汉字与常用标点上限附近，之上基本是乱码
+        if ((cp >= 0x20 && cp <= 0x7e) ||                    // 拉丁/数字/空格/标点
+            (cp >= 0x4e00 && cp <= 0x9fff) ||                 // CJK 常用
+            (cp >= 0x3000 && cp <= 0x303f) ||                 // CJK 标点
+            (cp >= 0xff00 && cp <= 0xffef)) good++;           // 全角
       }
-      return junk / Math.max(n, 1) > 0.35;
+      return n > 0 && good / n < 0.5;
     }
 
     runEl.addEventListener("click", function () {
