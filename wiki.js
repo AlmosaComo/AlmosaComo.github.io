@@ -209,7 +209,7 @@
     $("e-sub").textContent = hd.name + " · " + hd.title;
     $("e-meta").innerHTML = hd.tagline;
     $("e-body").innerHTML = hd.html;
-    $("e-foot").innerHTML = '<a href="#all">返回条目索引</a>';
+    $("e-foot").innerHTML = '';
     document.title = hd.title + " - Almosa 百科";
     window.scrollTo(0, 0);
   }
