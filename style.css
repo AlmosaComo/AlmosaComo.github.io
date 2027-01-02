@@ -701,10 +701,13 @@ html[data-theme="day"] .card::before {
 }
 
 html[data-theme="day"] h1 {
-  background: linear-gradient(180deg, #ffffff 0%, #9bd0ff 44%, #0a63d8 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  color: transparent !important;
-  filter: drop-shadow(0 2px 3px rgba(0,60,140,0.45));
+  /* 直接实色深藏蓝：不再走 background-clip，高光全去掉 */
+  background: none !important;
+  -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: #0f3d72 !important;
+  -webkit-text-fill-color: #0f3d72 !important;
+  filter: none !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
 }
 html[data-theme="day"] h2 { color: rgba(9,56,120,0.68); }
 html[data-theme="day"] h3 { color: #0a2a52; }
