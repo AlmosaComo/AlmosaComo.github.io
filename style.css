@@ -846,3 +846,60 @@ html[data-theme="day"] .brand-logo { filter: drop-shadow(0 1px 1px rgba(0,60,140
   .hero-logo { width: min(170px, 46vw); }
   .brand-logo { height: 1.25em; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   竖屏适配（手机）：hero 双栏改上下堆叠，3D 标居中、字号缩小
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 720px), (orientation: portrait) and (max-aspect-ratio: 3/4) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+  .hero-body { order: 1; }
+  .hero-logo {
+    order: 0;
+    align-self: center;
+    width: min(240px, 56vw);
+    height: min(240px, 56vw);
+    margin: 0 auto;
+  }
+}
+@media (max-width: 420px) {
+  main { padding: 1.6rem 0.9rem 3rem; }
+  .card { padding: 1.25rem 1.05rem; }
+  .hero { padding: 1.9rem 1.1rem 1.6rem; }
+  h1 { font-size: clamp(1.9rem, 11vw, 2.6rem); }
+  .tagline { font-size: 1rem; }
+  .hero-logo { width: min(200px, 62vw); height: min(200px, 62vw); }
+  .links a { padding: 0.42rem 0.9rem; font-size: 0.82rem; }
+  .topbar-inner { padding: 0.7rem 0.9rem; }
+  .brand { font-size: 0.95rem; letter-spacing: 0.18em; }
+  .brand-logo { height: 1.15em; }
+  .topbar-nav a { font-size: 0.78rem; padding: 0.28rem 0.7rem; }
+  .item { grid-template-columns: 1fr; }
+  .modal-card { padding: 1.2rem 1.1rem 1.1rem; }
+  .grid { grid-template-columns: 1fr; }
+  .toolbar { gap: 0.5rem; }
+  .foot { font-size: 0.74rem; }
+}
+/* 超矮横屏（手机横握）：让 3D 标变小，别把正文挤没 */
+@media (orientation: landscape) and (max-height: 480px) {
+  .hero-logo { width: min(150px, 24vw); height: min(150px, 24vw); }
+}
+
+/* 竖屏：顶栏导航折行太占高度 → 改横向滚动一条，省下空间给正文 */
+@media (max-width: 720px) {
+  .topbar-inner { flex-wrap: nowrap; gap: 0.6rem; padding: 0.6rem 0.9rem; }
+  .topbar-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  .topbar-nav::-webkit-scrollbar { display: none; }
+  .topbar-nav a { white-space: nowrap; flex: 0 0 auto; }
+  .brand { flex: 0 0 auto; }
+}
