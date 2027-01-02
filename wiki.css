@@ -266,3 +266,29 @@ h4 { font-family: var(--serif); font-weight: 500; font-size: 1rem; margin: 0.8re
 }
 /* 品牌图标 */
 .wiki-brand img { image-rendering: -webkit-optimize-contrast; }
+
+/* ── 隐藏词条（金汞齐） ── */
+.cipher-wrap {
+  border: 1px solid #d8d0b8; background: #fffdf0;
+  padding: 0.6rem 0.8rem; margin: 0.6rem 0 0.9rem;
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-size: 0.86rem; line-height: 1.7; word-break: break-all;
+  user-select: all;
+}
+.decoder-mini { margin: 0.8rem 0 0.4rem; }
+.decoder-mini .fld { display: block; margin: 4px 0 8px; font-size: 0.8rem; color: #444; }
+.decoder-mini .fld span { display: block; margin-bottom: 2px; }
+.decoder-mini .fld input {
+  width: 100%; max-width: 300px; font-family: "Courier New", monospace; font-size: 0.86rem;
+  padding: 2px 5px; border: 2px solid #999; border-right-color: #fff; border-bottom-color: #fff; background: #fff;
+}
+.decoder-mini .btn {
+  font-size: 0.8rem; padding: 2px 12px; margin-right: 4px; cursor: pointer;
+  background: #e4e4e4; border: 2px solid #fff; border-right-color: #666; border-bottom-color: #666;
+}
+.decoder-mini .dec-out {
+  margin-top: 6px; padding: 6px 8px; background: #f3f8ff; border: 1px solid #b9c9dd;
+  font-size: 0.86rem; white-space: pre-wrap; word-break: break-word;
+}
+.decoder-mini .dec-out.bad { background: #ffecec; border-color: #d99; }
+.hint { font-size: 0.84rem; color: #666; }
