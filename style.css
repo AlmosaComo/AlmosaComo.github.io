@@ -950,3 +950,8 @@ html[data-theme="night"] .go-wiki {
   color: #0a0418 !important;
   box-shadow: 0 0 20px rgba(255,80,230,0.55), 0 1px 0 rgba(255,255,255,0.8) inset;
 }
+
+/* .ic 图标（复用 wiki 的风格，门户也用到） */
+.ic { width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: 0.4em; }
+.go-wiki .ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.brand-logo { image-rendering: -webkit-optimize-contrast; }
