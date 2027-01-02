@@ -212,32 +212,6 @@
     $("e-foot").innerHTML = '<a href="#all">返回条目索引</a>';
     document.title = hd.title + " - Almosa 百科";
     window.scrollTo(0, 0);
-    bindHiddenDecoder();
-  }
-
-  function bindHiddenDecoder() {
-    var keyEl = $("hd-key"), outEl = $("hd-out"), runEl = $("hd-run"), clrEl = $("hd-clear");
-    var ciphEl = $("hidden-cipher");
-    if (!keyEl || !outEl || !runEl || !ciphEl) return;
-    runEl.onclick = function () {
-      var text = ciphEl.textContent, key = keyEl.value;
-      if (!window.AlmosaCipher) return;
-      var plain = window.AlmosaCipher.decrypt(text, key);
-      outEl.hidden = false;
-      outEl.textContent = plain;
-      // 乱码判定
-      var good = 0, n = 0;
-      for (var i = 0; i < plain.length; i++) {
-        var cp = plain.codePointAt(i); if (cp > 0xffff) i++;
-        n++;
-        if ((cp >= 0x20 && cp <= 0x7e) || (cp >= 0x4e00 && cp <= 0x9fff) ||
-            (cp >= 0x3000 && cp <= 0x303f) || (cp >= 0xff00 && cp <= 0xffef)) good++;
-      }
-      var bad = n > 0 && good / n < 0.5;
-      outEl.className = "dec-out" + (bad ? " bad" : "");
-      if (bad) outEl.textContent = plain + "\n\n（钥匙不对，解出来还是乱码）";
-    };
-    clrEl.onclick = function () { keyEl.value = ""; outEl.hidden = true; outEl.textContent = ""; };
   }
 
   function openMissing(name) {
