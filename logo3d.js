@@ -33,7 +33,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(34, 1, 1, 20000);
-    camera.position.set(0, 0, 2350);
+    camera.position.set(0, 0, 2900);
 
     // ── 纯铜材质 ──
     var copper = new THREE.MeshStandardMaterial({
@@ -126,6 +126,9 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        // 方形画布上 logo 最大投影宽 ≈ 1700、视野 34°；离 2900 时半宽余量足够
+        // 竖屏窄画幅时按宽高比补偿（相机拉远）
+        camera.position.z = Math.max(2900, 2450 / Math.max(camera.aspect, 0.2));
       }
     }
 
