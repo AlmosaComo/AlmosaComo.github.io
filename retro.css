@@ -196,3 +196,12 @@ a:hover { color: #ff0000; }
   background: #fffbe0; border: 1px solid #b0a080; font-size: 13px; word-break: break-word;
 }
 .dec-out.bad { background: #ffe8e8; border-color: #d09090; }
+
+/* 信条 */
+.creed-line {
+  font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  margin: 0.4rem 0 0.6rem;
+}
