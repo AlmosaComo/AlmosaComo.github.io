@@ -40,6 +40,7 @@
         <li><a href="#archive"><img class="ic" src="icons/noto-books.svg" alt="">档案分区</a></li>
         <li><a href="#guestbook"><img class="ic" src="icons/noto-pencil.svg" alt="">留言簿</a></li>
         <li><a href="#links"><img class="ic" src="icons/noto-mail.svg" alt="">友情链接</a></li>
+        <li><a href="#decoder"><img class="ic" src="icons/noto-search.svg" alt="">解码器</a></li>
         <li><a href="wiki.html"><img class="ic" src="icons/noto-search.svg" alt="">Almosa 百科</a></li>
       </ul>
     </div>
@@ -110,7 +111,13 @@
 
     <div class="page" id="guestbook">
       <div class="page-title">留言簿</div>
-      <p class="muted">（留言簿暂无留言）</p>
+      <div class="gb-list">
+        <div class="gb-entry">
+          <div class="gb-head">爱丽丝 · 2011年2月12日 14:07</div>
+          <div class="gb-body"><span class="cipher" data-mid="1">򢙛񠟵󯑄󆰠򬼜𝳉𒱰󦠆󐗼񆄈񕘌󁃳򘄥񱗱󤦿򗰰❆򒭛󜂾񹱒񣯖󌳨􇩁깜󮿯񻭴𳙬󥄶􆺪򮭨񲆐捓󭾗뻤󕃙񪾏񩨯𩂖򛿔󛼯򎧽򅫾􂯟󉙤󒊄룪􊝰󙟒񞿈򤞿񫫑򤋦𓫜𡅢󜿽𙤐񰼦帙񬫋󤄰𳁽򖾀󵣨󦹵񩻙󄿯􋬕󥧔</span></div>
+          <div class="gb-tip">（以 Unicode 全码位加密保存 · 请用下方解码器）</div>
+        </div>
+      </div>
     </div>
 
     <div class="page" id="links">
@@ -120,6 +127,17 @@
         <a href="index.html">官方门户</a> ·
         <a href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub</a>
       </p>
+    </div>
+
+    <div class="page" id="decoder">
+      <div class="page-title">解码器 · 算法解码</div>
+      <p class="muted small">Almosa 留言簿中的留言以 Unicode 全码位加密保存。输入密钥与密文即可解出原文。</p>
+      <label class="fld"><span>密钥</span><input id="dec-key" type="text" placeholder="密钥" autocomplete="off"></label>
+      <label class="fld"><span>密文</span><textarea id="dec-in" rows="3" placeholder="粘贴密文 …"></textarea></label>
+      <button class="btn" id="dec-run" type="button">解 码</button>
+      <button class="btn" id="dec-clear" type="button">清 空</button>
+      <p class="muted small">密钥不对 → 解出来是乱码。</p>
+      <div class="dec-out" id="dec-out" hidden></div>
     </div>
 
   </div>
@@ -181,6 +199,7 @@
   <a href="https://github.com/AlmosaComo" target="_blank" rel="noopener">GitHub</a>
 </div>
 
-<script src="retro.js?v=2"></script>
+<script src="retro-cipher.js?v=1"></script>
+<script src="retro.js?v=3"></script>
 </body>
 </html>
