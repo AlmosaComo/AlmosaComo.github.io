@@ -327,7 +327,7 @@ void main() {
     col *= 1.0 - 0.10 * (1.0 - smoothstep(0.0, 0.35, rad)) * themeY;
 
     gl_FragColor = vec4(col, 1.0);
-}`;;
+}`;
 
   var VS_SRC = 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
 
